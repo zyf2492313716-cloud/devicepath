@@ -46,12 +46,22 @@ node ../agentic-web-ref/skills/agentify-website/scripts/build_network.mjs device
 
 There is no build step for the page itself. It is plain ES modules and a static bundle.
 
+## Tests
+
+```bash
+npm test
+```
+
+The suite runs the classifier on representative Class II, Class III and out-of-scope descriptions, checks that every result carries dossier gaps, and exercises the inbound bridge actions (`classify_device` and `get_precheck_state`) including the too-short-query error path. It runs in Node with no network access.
+
+`allowed_peers` is empty because DevicePath does not call other sites. The bridge is the other direction: `bridge/bridge-actions.js` sets `callerOrigins: ["*"]`, so another agentic site can load DevicePath as a partner and call its read-only actions. The action is stateless apart from the latest bridge call; the visitor's page and key are never loaded inside the bridge frame.
+
 ## Grounding and limits
 
 - The classifier is a first-pass rule engine over a bundled catalogue snapshot, not a regulatory opinion. The only binding answer is a written classification opinion from NMPA or a notified body.
 - DevicePath does not file registrations, estimate timelines or costs, recommend labs, or give legal advice. The network instructions tell the agent to say so plainly.
 - The page needs no API key for the precheck form. The chat needs a model provider key (or an Otari connection) entered in the page's settings panel; nothing is stored server-side.
-- Catalogue snapshot and rule engine are reused from the author's earlier NMPA Precheck project; the agentic website, network, actions, bridge and interface were built for this challenge after 2026-11-11.
+- Catalogue snapshot and rule engine are reused from the author's earlier NMPA Precheck project; the agentic website, network, actions, bridge, tests and interface were built for this challenge after 2026-11-11. The reused parts are clearly separated in `classify.js` and documented here so judges can judge the update on its own merits.
 
 ## Credits
 
