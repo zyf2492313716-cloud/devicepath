@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>DevicePath Field Desk</title>
+    <link rel="icon" href="data:,">
+    <script type="module" src="site.js"></script>
+    <style>
+      :root { --ink: #1c1a17; --paper: #f7f2e8; --accent: #7a2f12; --green: #1c5641; --line: #d9cfbf; }
+      body { margin: 0 auto; max-width: 1080px; padding: 28px 18px 60px; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+      header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 24px; }
+      h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.02em; }
+      .tag { display: inline-block; font: 12px/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); border: 1px solid var(--line); padding: 5px 8px; border-radius: 999px; }
+      .lead { color: #4f4a42; max-width: 760px; }
+      .callout { background: #fffaf1; border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; margin: 18px 0 24px; }
+      .callout a { color: var(--accent); font-weight: 650; }
+      .assistant { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: #fffdf8; }
+      .assistant-note { font-size: 13px; color: #5f584f; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+      .step { background: #fffdf8; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+      .step b { display: block; color: var(--green); margin-bottom: 3px; }
+      @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="tag">peer-agent demo</span>
+      <h1>DevicePath Field Desk</h1>
+      <p class="lead">This small site does not classify anything itself. It helps you write one clear device description, then asks <a href="https://zyf2492313716-cloud.github.io/devicepath/">DevicePath's own assistant</a> to run the NMPA precheck after you approve a consent card.</p>
+    </header>
+    <div class="callout">
+      <strong>Open DevicePath directly:</strong> <a href="https://zyf2492313716-cloud.github.io/devicepath/">zyf2492313716-cloud.github.io/devicepath/</a><br>
+      Cross-site call: this page on a different origin asks DevicePath for its published network, runs its bridge, and sends the request only after your consent.
+    </div>
+    <div class="steps">
+      <div class="step"><b>1. Describe</b>What it is, what it is for, where it touches the body, and any diagnostic claim.</div>
+      <div class="step"><b>2. Approve</b>A consent card shows the exact request before anything is sent to DevicePath.</div>
+      <div class="step"><b>3. Read</b>You get the band, closest catalogue entry, confidence, claim risk and first dossier items.</div>
+    </div>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Field Desk</h2>
+      <p class="assistant-note">Your messages go to the AI provider you choose in the settings below. DevicePath receives only the request text you approve on the consent card.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </body>
+</html>

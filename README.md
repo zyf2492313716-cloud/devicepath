@@ -12,6 +12,18 @@ Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
 ![The two-agent bench answering a massage-gun question](docs/screenshots/agent-bench.png)
 
+## Peer-agent demonstration
+
+A separate caller site, **DevicePath Field Desk**, shows DevicePath being used by another agentic website rather than only by its own page. The Field Desk asks its own model to turn a plain description into one sentence, shows a consent card naming DevicePath and the request, then loads DevicePath's published network and runs its read-only bridge actions on DevicePath's origin.
+
+- Field Desk live page: https://cdn.jsdelivr.net/gh/zyf2492313716-cloud/devicepath@main/peer/index.html
+- DevicePath live page: https://zyf2492313716-cloud.github.io/devicepath/
+- Source and call path: [`peer/README.md`](peer/README.md)
+
+A real run on 2026-12-31 showed the consent card and returned Class II · registration, catalogue 22-02-02, medium confidence for a home-use blood glucose meter. Screenshots: [`docs/screenshots/peer-consent.png`](docs/screenshots/peer-consent.png) and [`docs/screenshots/peer-result.png`](docs/screenshots/peer-result.png).
+
+`allowed_peers` stays empty in this root manifest because DevicePath is the callee here, not the caller; the Field Desk's own manifest lists `https://zyf2492313716-cloud.github.io` as its only allowed peer.
+
 ## What it does
 
 - **Deterministic precheck.** A rule engine classifies a device description against a 3,022-entry snapshot of the NMPA Medical Device Classification Catalogue. No model is needed for the result.
