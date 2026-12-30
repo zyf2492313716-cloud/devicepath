@@ -6,6 +6,12 @@ Built for the **Open Agentic Web Challenge** (Devpost, 2026–27).
 
 Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
+![DevicePath landing page](docs/screenshots/precheck-result.png)
+
+![A first-pass NMPA brief for a wearable ECG patch](docs/screenshots/precheck-brief.png)
+
+![The two-agent bench answering a massage-gun question](docs/screenshots/agent-bench.png)
+
 ## What it does
 
 - **Deterministic precheck.** A rule engine classifies a device description against a 3,022-entry snapshot of the NMPA Medical Device Classification Catalogue. No model is needed for the result.
