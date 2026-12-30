@@ -16,11 +16,12 @@ Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
 A separate caller site, **DevicePath Field Desk**, shows DevicePath being used by another agentic website rather than only by its own page. The Field Desk asks its own model to turn a plain description into one sentence, shows a consent card naming DevicePath and the request, then loads DevicePath's published network and runs its read-only bridge actions on DevicePath's origin.
 
-- Field Desk live page: https://cdn.jsdelivr.net/gh/zyf2492313716-cloud/devicepath@main/peer/index.html
+- Field Desk live page (GitHub Pages, same origin as DevicePath): https://zyf2492313716-cloud.github.io/devicepath/peer/
+- Cross-origin copy of the Field Desk (raw.githack, pinned to the commit that added it): https://rawcdn.githack.com/zyf2492313716-cloud/devicepath/b224b38/peer/index.html
 - DevicePath live page: https://zyf2492313716-cloud.github.io/devicepath/
 - Source and call path: [`peer/README.md`](peer/README.md)
 
-A real run on 2026-12-31 showed the consent card and returned Class II · registration, catalogue 22-02-02, medium confidence for a home-use blood glucose meter. Screenshots: [`docs/screenshots/peer-consent.png`](docs/screenshots/peer-consent.png) and [`docs/screenshots/peer-result.png`](docs/screenshots/peer-result.png).
+On the cross-origin copy the runtime shows a consent card naming `zyf2492313716-cloud.github.io` before calling DevicePath. The CDN may show a one-time "Open the page" notice first; the page itself is static. A real run on 2026-12-31 from that copy, on a real model (`claude-haiku-4-5-20251001`), showed the consent card and returned Class II · registration, catalogue 22-02-02, medium confidence for a home-use blood glucose meter. Screenshots: [`docs/screenshots/peer-consent.png`](docs/screenshots/peer-consent.png) and [`docs/screenshots/peer-result.png`](docs/screenshots/peer-result.png).
 
 `allowed_peers` stays empty in this root manifest because DevicePath is the callee here, not the caller; the Field Desk's own manifest lists `https://zyf2492313716-cloud.github.io` as its only allowed peer.
 
