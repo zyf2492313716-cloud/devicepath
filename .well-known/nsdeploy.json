@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "devicepath",
+      "front_man": "devicepath_concierge",
+      "aliases": [
+        "devicepath",
+        "devicepath_concierge"
+      ],
+      "url": "devicepath"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

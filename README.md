@@ -1,0 +1,54 @@
+# DevicePath
+
+**The NMPA door, before you knock.** Describe a medical device in one sentence and get a grounded first-pass NMPA class, the closest catalogue entry, the first dossier items a reviewer opens, and a warning when your wording raises the class.
+
+Built for the **Open Agentic Web Challenge** (Devpost, 2026–27).
+
+Live site: https://zyf2492313716-cloud.github.io/devicepath/
+
+## What it does
+
+- **Deterministic precheck.** A rule engine classifies a device description against a 3,022-entry snapshot of the NMPA Medical Device Classification Catalogue. No model is needed for the result.
+- **Explainable brief.** Each result carries the band, the matched catalogue entry and code, a confidence level, the reason, the first dossier items, claim-wording risk, and nearby catalogue entries.
+- **Shareable state.** The current query lives in `?q=`; the brief can be copied as a link.
+- **Two-agent bench.** A Neuro SAN network in the browser: a front concierge calls `classify_device`, then hands the result to a dossier planner that reads the brief left on the page. The visitor supplies their own model provider and key.
+- **Callable by other agent sites.** The published network and its bridge share the read-only `classify_device` and `get_precheck_state` actions with any origin (the classifier reads only public catalogue data and the caller's own text).
+
+## The agentic web surface
+
+| File | Purpose |
+| --- | --- |
+| `agent-manifest.json` | Networks, front agent, LLM router, peer policy, link map and registered actions |
+| `devicepath.network.json` | Resolved Neuro SAN network built by the official `build_network.mjs` |
+| `links.json` | Peer-network link map |
+| `bridge/action-bridge.js` | Read-only actions shared with calling sites |
+| `site-actions.js` | Page-local actions registered with the browser runtime |
+
+The network is public by design. Its instructions and tool schemas are the interoperability surface, not a confidentiality boundary. Nothing a visitor types leaves the page except the messages the visitor's own browser sends to their chosen model provider.
+
+## Run locally
+
+```bash
+node ../agentic-web-ref/skills/agentify-website/scripts/serve_site.mjs . --port 8099
+```
+
+Open http://127.0.0.1:8099/. Rebuild the network after editing `devicepath.hocon`:
+
+```bash
+node ../agentic-web-ref/skills/agentify-website/scripts/build_network.mjs devicepath.hocon --manifest agent-manifest.json
+```
+
+There is no build step for the page itself. It is plain ES modules and a static bundle.
+
+## Grounding and limits
+
+- The classifier is a first-pass rule engine over a bundled catalogue snapshot, not a regulatory opinion. The only binding answer is a written classification opinion from NMPA or a notified body.
+- DevicePath does not file registrations, estimate timelines or costs, recommend labs, or give legal advice. The network instructions tell the agent to say so plainly.
+- The page needs no API key for the precheck form. The chat needs a model provider key (or an Otari connection) entered in the page's settings panel; nothing is stored server-side.
+- Catalogue snapshot and rule engine are reused from the author's earlier NMPA Precheck project; the agentic website, network, actions, bridge and interface were built for this challenge after 2026-11-11.
+
+## Credits
+
+- Specification and runtime: [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (MIT).
+- Catalogue data: NMPA Medical Device Classification Catalogue snapshot bundled in `catalog.json`.
+- Built by Yufeng Zhou with agent assistance for the Open Agentic Web Challenge, December 2026.

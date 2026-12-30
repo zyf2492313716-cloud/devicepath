@@ -1,0 +1,79 @@
+{
+  "brand": "DevicePath Assistant",
+  "networks": [
+    {
+      "name": "devicepath",
+      "front_man": "devicepath_concierge",
+      "hocon": "./devicepath.network.json",
+      "description": "Describe a medical device and get a first-pass NMPA class, the closest catalogue entry, the dossier items a reviewer opens first, and claim-wording risk.",
+      "tags": [
+        "agentified-website",
+        "medical-device",
+        "regulatory-precheck"
+      ],
+      "sample_queries": [
+        "A home-use blood glucose meter reads a finger-stick strip. What NMPA class would it get and what do we file first?",
+        "Our AI software says it detects lung nodules on CT scans. Does that wording change the class?",
+        "I have a massage gun for muscle relaxation. Is it a medical device at all?",
+        "What share price should I expect after the Hong Kong listing?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner sites. It runs its own site actions locally and may be called by other agentic websites through its published bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "devicepath",
+    "front_man": "devicepath_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a2f12",
+    "accent": "#1c5641"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "devicepath",
+        "front_man": "devicepath_concierge",
+        "aliases": [
+          "devicepath",
+          "devicepath_concierge"
+        ],
+        "url": "devicepath"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "classify_device",
+      "get_precheck_state"
+    ]
+  }
+}

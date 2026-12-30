@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevicePath — the NMPA door, before you knock</title>
+<meta name="description" content="Describe a medical device in one sentence. DevicePath returns a first-pass NMPA class, the closest catalogue entry, the dossier items a reviewer opens first, and a shareable brief — grounded in a deterministic engine and an open agent network.">
+<meta property="og:title" content="DevicePath — the NMPA door, before you knock">
+<meta property="og:description" content="A first-pass NMPA precheck for medical-device founders, exposed as an open agentic website that other agents can call.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">DP</span> DevicePath</a>
+    <nav class="navlinks" aria-label="Page">
+      <a href="#precheck">Precheck</a>
+      <a href="#bench">Agent bench</a>
+      <a href="#agentic">For agent builders</a>
+      <a href="https://github.com/zyf2492313716-cloud/devicepath" target="_blank" rel="noopener">Source</a>
+    </nav>
+    <span class="badge">Open Agentic Web · MVP 0.3</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <div class="eyebrow">A first-pass NMPA precheck, as an open agent</div>
+    <h1>The NMPA door,<br><em>before you knock.</em></h1>
+    <p class="lede">Describe a medical device in one sentence. DevicePath returns the likely NMPA class, the catalogue entry a reviewer will reach for, and the first three dossier items they open. Every answer is grounded in a transparent rule engine that runs in your browser — not a model's guess.</p>
+    <div class="hero-meta">
+      <span><b>3,022</b> catalogue entries</span>
+      <span><b>2</b> grounded site actions</span>
+      <span><b>2</b> agents in one portable network</span>
+      <span><b>0</b> server-side keys</span>
+    </div>
+  </section>
+
+  <section id="precheck">
+    <h2>Run a precheck</h2>
+    <p class="sub">Write the intended use the way a founder would say it out loud. Add the material, the patient contact, or the claim if you know it — the engine uses those signals explicitly.</p>
+    <div class="try">
+      <div>
+        <form id="precheck-form">
+          <label for="device-text" class="kicker">Device description</label>
+          <textarea id="device-text" class="field" maxlength="1200" placeholder="e.g. A wearable patch that continuously measures blood glucose and streams readings to a clinician dashboard."></textarea>
+          <div class="chips" id="chips">
+            <button type="button" class="chip" data-q="Home-use blood glucose meter with test strips">Blood glucose meter</button>
+            <button type="button" class="chip" data-q="AI software that detects lung nodules on CT scans">CT AI software</button>
+            <button type="button" class="chip" data-q="Disposable surgical mask">Surgical mask</button>
+            <button type="button" class="chip" data-q="Drug-eluting coronary stent implanted in the artery">Coronary stent</button>
+            <button type="button" class="chip" data-q="Massage gun for muscle relaxation">Massage gun</button>
+            <button type="button" class="chip" data-q="IVD reagent for HIV antibody screening in donated blood">HIV blood-screening reagent</button>
+          </div>
+          <div class="cta-row">
+            <button type="submit" class="cta" id="run-btn">Run precheck</button>
+            <button type="button" class="ghost" id="copy-btn" disabled>Copy shareable link</button>
+          </div>
+          <p class="hint">Nothing leaves this page. The rule engine runs locally over a bundled catalogue snapshot.</p>
+        </form>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="empty">Your first-pass brief will appear here: a class band with confidence, the closest catalogue entry, what a reviewer opens first, and a warning when your wording claims more than your device should.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a rule engine, not a chatbot</h2>
+    <p class="sub">A class guess that cannot be traced is worse than no guess. DevicePath separates the part that must be exact from the part that benefits from language.</p>
+    <div class="three">
+      <div class="tile"><span class="num">01 / GROUNDED</span><h3>The class comes from rules</h3><p>Signals for IVD reagents, implants, active treatment devices, software and wellness claims route the description against a 3,022-entry snapshot of the NMPA Medical Device Classification Catalogue.</p></div>
+      <div class="tile"><span class="num">02 / EXPLAINABLE</span><h3>Every answer names its evidence</h3><p>The result carries the catalogue code, the confidence band, the trigger family and the neighbouring entries — so a founder can challenge the match instead of trusting a black box.</p></div>
+      <div class="tile"><span class="num">03 / ACTIONABLE</span><h3>The output is a brief, not a label</h3><p>Each result lists the first dossier items a reviewer will ask for and flags claim wording that quietly raises the class. Share it as a URL; keep it in the page's state.</p></div>
+    </div>
+  </section>
+
+  <section id="bench">
+    <h2>Meet the agent bench</h2>
+    <p class="sub">The same rule engine is exposed to a two-agent Neuro SAN network: a front concierge that calls the classifier and a dossier planner that reads the brief it leaves on the page. The conversation is optional: the form above uses the exact site action the agents call.</p>
+    <div class="assistant-wrap" id="assistant">
+      <div id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the precheck form above.</div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+      <p class="assistant-note">The chat runs in your browser against the LLM provider you choose in the settings panel. Your key is stored only on this site's origin and sent only to that provider. DevicePath does not operate a server or hold a key.</p>
+      <div class="samples">
+        <span>“A home-use meter measures blood glucose from a finger-stick strip. What class would NMPA give it, and what do I file first?”</span>
+        <span>“Our marketing says the app detects lung nodules on CT. Does that change the class, and what should we fix in the wording?”</span>
+        <span>“I have a massage gun for muscle relaxation. Is it even a device?”</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="agentic">
+    <h2>Built to be called by other agents</h2>
+    <p class="sub">DevicePath publishes a machine-readable manifest, a resolved Neuro SAN network and a peer link map. Another agentic site can load this network into its own browser runtime after the visitor approves the origin, and call the same deterministic precheck on its own model and key.</p>
+    <div class="links">
+      <a href="agent-manifest.json"><b>agent-manifest.json</b><span>Networks, front agent, router metadata, peer policy and registered actions</span></a>
+      <a href="devicepath.network.json"><b>devicepath.network.json</b><span>The resolved, data-only Neuro SAN network definition</span></a>
+      <a href="links.json"><b>links.json</b><span>Peer-network link map for this publisher</span></a>
+      <a href=".well-known/nsdeploy-agent.json"><b>.well-known/nsdeploy-agent.json</b><span>Optional discovery metadata written by the build</span></a>
+    </div>
+    <div class="codeblock" style="margin-top:18px">
+{
+  "name": "devicepath",
+  "url": "https://zyf2492313716-cloud.github.io/devicepath/devicepath",
+  "front_man": "devicepath_concierge",
+  "specialists": ["dossier_planner"],
+  "site_actions": ["classify_device", "get_precheck_state"]
+}</div>
+    <p class="hint">The network is public by design. Its instructions and schemas are the interoperability surface, not a confidentiality boundary. No private context leaves the page.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>DevicePath · built for the Open Agentic Web Challenge, 2026</span>
+    <span>First pass, not a regulatory opinion. Check the cited catalogue entry before you file.</span>
+  </div>
+</footer>
+</body>
+</html>
