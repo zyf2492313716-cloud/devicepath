@@ -1,0 +1,8 @@
+{"id": "C01", "text": "深度学习软件，对胸部CT影像进行自动分析并辅助诊断肺结节。", "expectedBand": "III", "expectedCode": "21-04-02", "claimRisk": true}
+{"id": "C02", "text": "人工智能眼底影像筛查软件，自动识别糖尿病视网膜病变并给出筛查建议。", "expectedBand": "III", "expectedCode": "21-04-02", "claimRisk": true}
+{"id": "C03", "text": "心电图人工智能辅助诊断软件，自动识别房颤并输出诊断结论。", "expectedBand": "III", "expectedCode": "21-04-02", "claimRisk": true}
+{"id": "C04", "text": "医学影像存储与传输系统软件，用于影像接收、传输、显示和存储。", "expectedBand": "II", "expectedCode": "21-02-01", "claimRisk": false}
+{"id": "C05", "text": "生理信号处理软件，对脑电和心电信号进行分析处理。", "expectedBand": "II", "expectedCode": "21-03-02", "claimRisk": false}
+{"id": "C06", "text": "医学影像处理软件，对单模式或多模式医学影像进行降噪和重建。", "expectedBand": "II", "expectedCode": "21-02-02", "claimRisk": false}
+{"id": "C07", "text": "家用血糖仪，显示指尖血血糖读数，不作诊断结论。", "expectedBand": "II", "expectedCode": "22-02-02", "claimRisk": false}
+{"id": "C08", "text": "患者监护软件，从监护设备获取数据并集中显示和报警。", "expectedBand": "II", "expectedCode": "21-03-01", "claimRisk": false}

@@ -12,6 +12,8 @@ Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
 ![The two-agent bench answering a massage-gun question](docs/screenshots/agent-bench.png)
 
+![DevicePath architecture: Field Desk caller, published read-only bridge, deterministic rule engine and frozen evaluation](docs/screenshots/architecture.png)
+
 ## Peer-agent demonstration
 
 A separate caller site, **DevicePath Field Desk**, shows DevicePath being used by another agentic website rather than only by its own page. The Field Desk asks its own model to turn a plain description into one sentence, shows a consent card naming DevicePath and the request, then loads DevicePath's published network and runs its read-only bridge actions on DevicePath's origin.
@@ -32,6 +34,23 @@ On the cross-origin copy the runtime shows a consent card naming `zyf2492313716-
 - **Shareable state.** The current query lives in `?q=`; the brief can be copied as a link.
 - **Two-agent bench.** A Neuro SAN network in the browser: a front concierge calls `classify_device`, then hands the result to a dossier planner that reads the brief left on the page. The visitor supplies their own model provider and key.
 - **Callable by other agent sites.** The published network and its bridge share the read-only `classify_device` and `get_precheck_state` actions with any origin (the classifier reads only public catalogue data and the caller's own text).
+
+## Evaluation
+
+`npm run eval` runs 80 frozen catalogue-grounded cases, twenty in each band (Class I, Class II, Class III, out of scope), plus eight separate claim-risk wording probes. Cases were written on 2026-12-31 from named NMPA catalogue entries and explicit non-disease wellness uses, before the first run.
+
+| Measure | Result |
+| --- | --- |
+| Band accuracy | 76 / 80 · 95.0% |
+| Class I / II / III / out of scope | 85% / 100% / 100% / 95% |
+| Class III underclassified | 0 / 20 |
+| Exact catalogue code | 45 / 60 · 75.0% |
+| High-confidence precision | 94.7% at 23.7% coverage |
+| Claim-risk wording probes | 8 / 8 flags correct; 7 / 8 band correct |
+
+The four band misses are three Class I accessories read as their parent Class II device and one body-fat scale read as a device despite an explicit non-disease sentence. The main code failure is blank codes from implant and active-treatment aliases. Full protocol, confusion matrix and failure analysis: [`evaluation/README.md`](evaluation/README.md); sources and scope: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+
+These labels come from the same catalogue the engine reads. This is a regression benchmark, not an independent clinical validation or an NMPA decision. The next step is independent expected labels and a held-out set written by someone who has not read the engine.
 
 ## The agentic web surface
 
@@ -65,7 +84,7 @@ There is no build step for the page itself. It is plain ES modules and a static 
 npm test
 ```
 
-The suite runs the classifier on representative Class II, Class III and out-of-scope descriptions, checks that every result carries dossier gaps, and exercises the inbound bridge actions (`classify_device` and `get_precheck_state`) including the too-short-query error path. It runs in Node with no network access.
+The suite runs the classifier on representative Class II, Class III and out-of-scope descriptions, checks that every result carries dossier gaps, and exercises the inbound bridge actions (`classify_device` and `get_precheck_state`) including the too-short-query error path. It runs in Node with no network access. `npm run eval` runs the frozen 80-case evaluation and writes `evaluation/results.json`.
 
 `allowed_peers` is empty because DevicePath does not call other sites. The bridge is the other direction: `bridge/bridge-actions.js` sets `callerOrigins: ["*"]`, so another agentic site can load DevicePath as a partner and call its read-only actions. The action is stateless apart from the latest bridge call; the visitor's page and key are never loaded inside the bridge frame.
 
