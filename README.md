@@ -6,6 +6,8 @@ Built for the **Open Agentic Web Challenge** (Devpost, 2026–27).
 
 Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
+**Current 2:36 walkthrough (safety gate, cross-origin Field Desk run, MCP and holdout numbers):** https://zyf2492313716-cloud.github.io/devicepath/watch.html — plays inline; the file is also a [release asset](https://github.com/zyf2492313716-cloud/devicepath/releases/download/v7-demo/devicepath-demo-v7.mp4). YouTube's daily upload limit blocked a second upload on 31 December 2026; the older classifier-only cut stays on Devpost and is labelled as such.
+
 ![DevicePath landing page](docs/screenshots/precheck-result.png)
 
 ![A first-pass NMPA brief for a wearable ECG patch](docs/screenshots/precheck-brief.png)
