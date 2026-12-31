@@ -7,11 +7,11 @@ This note records where the Field Desk caller actually runs, how its origin diff
 | Role | URL | Origin | Cross-origin from DevicePath? |
 | --- | --- | --- | --- |
 | DevicePath (callee) | https://zyf2492313716-cloud.github.io/devicepath/ | `https://zyf2492313716-cloud.github.io` | — |
-| Field Desk (cross-origin caller) | https://raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html | `https://raw.githack.com` | Yes, host differs |
+| Field Desk (cross-origin caller) | https://raw.githack.com/zyf2492313716-cloud/devicepath/52da0a5/peer/index.html | `https://raw.githack.com` | Yes, host differs |
 | Field Desk (GitHub Pages mirror) | https://zyf2492313716-cloud.github.io/devicepath-fielddesk/ | `https://zyf2492313716-cloud.github.io` | No, same scheme, host and port |
 | Field Desk (same-origin copy inside DevicePath) | https://zyf2492313716-cloud.github.io/devicepath/peer/ | `https://zyf2492313716-cloud.github.io` | No, same origin |
 
-Different repository or path on `github.io` does not change the origin. The `devicepath-fielddesk` GitHub Pages repo is kept as a convenience mirror and is not counted as cross-origin evidence. The cross-origin copy is served by `raw.githack.com` from the `fielddesk` branch of `zyf2492313716-cloud/devicepath`; pushing that branch refreshes it.
+Different repository or path on `github.io` does not change the origin. The `devicepath-fielddesk` GitHub Pages repo is kept as a convenience mirror and is not counted as cross-origin evidence. The cross-origin copy is served by `raw.githack.com` from commit `52da0a5` of `zyf2492313716-cloud/devicepath` (the `fielddesk` branch was also advanced to that commit; commit-pinned URLs avoid CDN branch caching).
 
 ## Allowlist and rejections
 

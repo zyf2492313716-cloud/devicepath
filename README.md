@@ -18,7 +18,7 @@ Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
 A separate caller site, **DevicePath Field Desk**, shows DevicePath being used by another agentic website rather than only by its own page. The Field Desk asks its own model to turn a plain description into one sentence, shows a consent card naming DevicePath and the request, then loads DevicePath's published network and runs its read-only bridge actions on DevicePath's origin.
 
-- Field Desk cross-origin page: https://raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html — host `raw.githack.com`, a genuinely different origin from DevicePath
+- Field Desk cross-origin page: https://raw.githack.com/zyf2492313716-cloud/devicepath/52da0a5/peer/index.html — host `raw.githack.com`, a genuinely different origin from DevicePath
 - Field Desk same-origin GitHub Pages mirror: https://zyf2492313716-cloud.github.io/devicepath-fielddesk/ — same host as DevicePath, so this copy is NOT cross-origin
 - Same-origin mirror inside the DevicePath site: https://zyf2492313716-cloud.github.io/devicepath/peer/
 - DevicePath live page: https://zyf2492313716-cloud.github.io/devicepath/

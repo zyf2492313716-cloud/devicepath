@@ -6,12 +6,12 @@ The Field Desk has one local read action (`get_desk_state`) and one partner tool
 
 ## Live
 
-- Field Desk, cross-origin copy: https://raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html — origin `https://raw.githack.com`
+- Field Desk, cross-origin copy: https://raw.githack.com/zyf2492313716-cloud/devicepath/52da0a5/peer/index.html — origin `https://raw.githack.com`
 - Field Desk, same-origin GitHub Pages mirror: https://zyf2492313716-cloud.github.io/devicepath-fielddesk/ — this separate repository shares the host `zyf2492313716-cloud.github.io` with DevicePath, so it is same-origin, not cross-origin
 - Field Desk, same-origin mirror inside the DevicePath site: https://zyf2492313716-cloud.github.io/devicepath/peer/
 - DevicePath: https://zyf2492313716-cloud.github.io/devicepath/
 
-Origin check: `raw.githack.com` is a different host from `zyf2492313716-cloud.github.io`, so the raw.githack copy is the cross-origin demo and the runtime shows the consent card there. The `devicepath-fielddesk` GitHub Pages repo shares DevicePath's scheme, host and port; different repository or path does not make it cross-origin, and that copy does not exercise the consent card. `raw.githack.com` serves the current `fielddesk` branch of this repository, so the cross-origin copy is refreshed by pushing that branch. The Field Desk's `allowed_peers` lists only `https://zyf2492313716-cloud.github.io` (the DevicePath callee origin).
+Origin check: `raw.githack.com` is a different host from `zyf2492313716-cloud.github.io`, so the raw.githack copy is the cross-origin demo and the runtime shows the consent card there. The `devicepath-fielddesk` GitHub Pages repo shares DevicePath's scheme, host and port; different repository or path does not make it cross-origin, and that copy does not exercise the consent card. The pinned URL serves this exact commit from `raw.githack.com`; the `fielddesk` branch was also advanced to the same commit for unpinned URLs. `raw.githack.com` can cache a branch URL briefly, so the commit-pinned URL is the reliable proof copy. The Field Desk's `allowed_peers` lists only `https://zyf2492313716-cloud.github.io` (the DevicePath callee origin).
 
 ## Files
 
@@ -36,7 +36,7 @@ The Field Desk's bridge shares no actions. It is a caller, not a second provider
 
 ## Verified end to end
 
-On 2026-12-31, a live run from the cross-origin Field Desk at `raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html` to DevicePath (`zyf2492313716-cloud.github.io/devicepath/devicepath`) used a real OpenAI-compatible model (`claude-haiku-4-5-20251001`) and produced:
+On 2026-12-31, a live run from the cross-origin Field Desk at `raw.githack.com/zyf2492313716-cloud/devicepath/52da0a5/peer/index.html` to DevicePath (`zyf2492313716-cloud.github.io/devicepath/devicepath`) used a real OpenAI-compatible model (`claude-haiku-4-5-20251001`) and produced:
 
 - Consent card: `Contact DevicePath on your behalf? · zyf2492313716-cloud.github.io · est. ~226 tokens` with the request "What NMPA class would a home-use blood glucose meter get, a device used by patients at home to measure blood glucose from a finger-prick blo..."
 - After **Allow**, the runtime fetched DevicePath's manifest, network, `links.json` and bridge from GitHub Pages, ran DevicePath's own agent and bridge actions, and returned: Class II · registration; catalogue 22-02-02 血糖及血糖相关参数分析仪器; Medium (family match); claim risk none flagged; first dossier items included product technical requirements and a type-test report, a clinical evaluation dossier, and quality management system inspection materials.
