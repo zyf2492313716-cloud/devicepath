@@ -7,7 +7,7 @@ The Field Desk has one local read action (`get_desk_state`) and one partner tool
 ## Live
 
 - Field Desk (GitHub Pages mirror): https://zyf2492313716-cloud.github.io/devicepath/peer/
-- Field Desk (cross-origin copy on raw.githack, pinned to commit `b224b38`): https://rawcdn.githack.com/zyf2492313716-cloud/devicepath/b224b38/peer/index.html
+- Field Desk (cross-origin copy on raw.githack, production URL tracking `main`): https://raw.githack.com/zyf2492313716-cloud/devicepath/main/peer/index.html
 - DevicePath: https://zyf2492313716-cloud.github.io/devicepath/
 
 The GitHub Pages mirror shares DevicePath's origin, so it runs without a consent card. The raw.githack copy is served from a different origin, so the visitor sees the runtime's consent card before DevicePath is called; the CDN may show a one-time "Open the page" notice first. The Field Desk's `allowed_peers` lists only `https://zyf2492313716-cloud.github.io`.
@@ -35,7 +35,7 @@ The Field Desk's bridge shares no actions. It is a caller, not a second provider
 
 ## Verified end to end
 
-On 2026-12-31, a live run from the cross-origin Field Desk (`rawcdn.githack.com/.../devicepath/b224b38/peer/index.html`) to DevicePath (`zyf2492313716-cloud.github.io/devicepath/devicepath`) used a real OpenAI-compatible model (`claude-haiku-4-5-20251001`) and produced:
+On 2026-12-31, a live run from the cross-origin Field Desk (`raw.githack.com/zyf2492313716-cloud/devicepath/main/peer/index.html`) to DevicePath (`zyf2492313716-cloud.github.io/devicepath/devicepath`) used a real OpenAI-compatible model (`claude-haiku-4-5-20251001`) and produced:
 
 - Consent card: `Contact DevicePath on your behalf? · zyf2492313716-cloud.github.io · est. ~226 tokens` with the request "What NMPA class would a home-use blood glucose meter get, a device used by patients at home to measure blood glucose from a finger-prick blo..."
 - After **Allow**, the runtime fetched DevicePath's manifest, network, `links.json` and bridge from GitHub Pages, ran DevicePath's own agent and bridge actions, and returned: Class II · registration; catalogue 22-02-02 血糖及血糖相关参数分析仪器; Medium (family match); claim risk none flagged; first dossier items included product technical requirements and a type-test report, a clinical evaluation dossier, and quality management system inspection materials.
