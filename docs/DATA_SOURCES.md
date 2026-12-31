@@ -12,9 +12,9 @@ The snapshot is public regulatory catalogue data. It is a snapshot, not a live f
 
 ## Evaluation cases
 
-`evaluation/cases.jsonl` was written on 2026-12-31 from named catalogue entries and explicit consumer-wellness intended uses. `evaluation/claim_risk_probe.jsonl` holds eight separate wording probes. See `evaluation/README.md` for the protocol, results and failure analysis.
+`evaluation/cases.jsonl` was written on 2026-12-31 from named catalogue entries and explicit consumer-wellness intended uses, and is now a development set after four band fixes. `evaluation/holdout_cases.jsonl` is a separate 80-case frozen holdout (SHA-256 `913ff38dcec4dc700953ee2fd20b4fe933d4dad17c9ff7bf4f001ad4986e2199`) run once without tuning; its first result is 69/80 band accuracy and 48/60 exact code. `evaluation/claim_risk_probe.jsonl` holds eight separate wording probes. See `evaluation/README.md` for the protocol, both results and failure analysis.
 
-The expected labels are catalogue-grounded, not independent NMPA opinions. Treat the evaluation as a regression benchmark for retrieval and banding, and read the failure section before quoting the headline number.
+The expected labels are catalogue-grounded, not independent NMPA opinions. Treat both sets as catalogue-grounded benchmarks for retrieval and banding, quote the frozen holdout as the generalization number, and read the failure section before quoting any headline number.
 
 ## What DevicePath does not do
 

@@ -1,0 +1,80 @@
+{"id": "HI01", "text": "输液时插入输液瓶内用于放气的放气针。", "expectedBand": "I", "expectedCode": "14-02-13", "claimRisk": false, "note": "holdout from 14-02-13"}
+{"id": "HI02", "text": "非脊柱手术中用于穿孔或穿线的不锈钢穿孔针。", "expectedBand": "I", "expectedCode": "04-05-05", "claimRisk": false, "note": "holdout from 04-05-05"}
+{"id": "HI03", "text": "牙科临床中用于固定、止血、夹持、弯制和剪切的钳子。", "expectedBand": "I", "expectedCode": "17-04-02", "claimRisk": false, "note": "holdout from 17-04-02"}
+{"id": "HI04", "text": "口腔科治疗时用于去除牙齿上牙冠的手动器械。", "expectedBand": "I", "expectedCode": "17-04-19", "claimRisk": false, "note": "holdout from 17-04-19"}
+{"id": "HI05", "text": "口腔科将麻醉剂注入患者口腔相应部位、不接触麻醉剂的注射用具。", "expectedBand": "I", "expectedCode": "17-04-17", "claimRisk": false, "note": "holdout from 17-04-17"}
+{"id": "HI06", "text": "骨科手术时用于夹持椎体的夹持复位钳。", "expectedBand": "I", "expectedCode": "04-03-02", "claimRisk": false, "note": "holdout from 04-03-02"}
+{"id": "HI07", "text": "与一次性末梢采血针配合使用、用于采集末梢血的采血笔。", "expectedBand": "I", "expectedCode": "22-11-03", "claimRisk": false, "note": "holdout from 22-11-03"}
+{"id": "HI08", "text": "结扎手术时用于分离、夹持、固定和提取输精管或输卵管的器械。", "expectedBand": "I", "expectedCode": "18-06-05", "claimRisk": false, "note": "holdout from 18-06-05"}
+{"id": "HI09", "text": "骨科手术后用于患者四肢牵引的骨科牵引床。", "expectedBand": "I", "expectedCode": "04-13-06", "claimRisk": false, "note": "holdout from 04-13-06"}
+{"id": "HI10", "text": "静脉尿路造影时在体外压迫、阻止造影剂流入膀胱的腹压器。", "expectedBand": "I", "expectedCode": "06-05-13", "claimRisk": false, "note": "holdout from 06-05-13"}
+{"id": "HI11", "text": "眼科手术中用于对眼组织进行抛光的眼用抛光器。", "expectedBand": "I", "expectedCode": "16-02-10", "claimRisk": false, "note": "holdout from 16-02-10"}
+{"id": "HI12", "text": "用于检查眼球角膜顶突出眶缘高度的眼球突出计。", "expectedBand": "I", "expectedCode": "16-04-18", "claimRisk": false, "note": "holdout from 16-04-18"}
+{"id": "HI13", "text": "眼科手术中用于取出晶状体的眼用取出器。", "expectedBand": "I", "expectedCode": "16-02-09", "claimRisk": false, "note": "holdout from 16-02-09"}
+{"id": "HI14", "text": "眼科手术中用于凿开鼻泪骨的眼用凿。", "expectedBand": "I", "expectedCode": "16-01-02", "claimRisk": false, "note": "holdout from 16-01-02"}
+{"id": "HI15", "text": "眼科手术中用于铲离眼组织或去除眼内异物的眼用铲。", "expectedBand": "I", "expectedCode": "16-01-16", "claimRisk": false, "note": "holdout from 16-01-16"}
+{"id": "HI16", "text": "用于制作修复体模型、粘接修复体并只在口外使用的牙科蜡。", "expectedBand": "I", "expectedCode": "17-09-10", "claimRisk": false, "note": "holdout from 17-09-10"}
+{"id": "HI17", "text": "配合光学扫描仪使用，扫描前向牙齿和口腔黏膜喷覆光学喷粉的口腔成像辅助器具。", "expectedBand": "I", "expectedCode": "17-02-03", "claimRisk": false, "note": "holdout from 17-02-03"}
+{"id": "HI18", "text": "用于胸肺部疾病或术后肺功能下降患者呼吸功能恢复的呼吸训练器。", "expectedBand": "I", "expectedCode": "08-05-13", "claimRisk": false, "note": "holdout from 08-05-13"}
+{"id": "HI19", "text": "骨科手术时用于压缩固定金属钩钉或在椎体间加压的压缩钳。", "expectedBand": "I", "expectedCode": "04-03-06", "claimRisk": false, "note": "holdout from 04-03-06"}
+{"id": "HI20", "text": "骨科手术中用于固定患者手术体位的骨科体位固定架。", "expectedBand": "I", "expectedCode": "04-18-06", "claimRisk": false, "note": "holdout from 04-18-06"}
+{"id": "HII01", "text": "内窥镜手术中用于保护切口免受损伤的切口牵开保护器。", "expectedBand": "II", "expectedCode": "02-15-19", "claimRisk": false, "note": "holdout from 02-15-19"}
+{"id": "HII02", "text": "用于夹持切口头皮以止血的头皮夹。", "expectedBand": "II", "expectedCode": "03-05-01", "claimRisk": false, "note": "holdout from 03-05-01"}
+{"id": "HII03", "text": "用于获取宫颈表面样本的妇科采样器械。", "expectedBand": "II", "expectedCode": "18-03-04", "claimRisk": false, "note": "holdout from 18-03-04"}
+{"id": "HII04", "text": "内窥镜诊疗中为体腔视场区域提供照明的医用冷光源。", "expectedBand": "II", "expectedCode": "06-15-01", "claimRisk": false, "note": "holdout from 06-15-01"}
+{"id": "HII05", "text": "利用负压抽吸患者呼吸道分泌物、胸腔液体或创面渗出液的人工驱动吸引器械。", "expectedBand": "II", "expectedCode": "14-06-09", "claimRisk": false, "note": "holdout from 14-06-09"}
+{"id": "HII06", "text": "植骨手术中用于输送、填充和搅拌骨缺损填充物的植骨器械。", "expectedBand": "II", "expectedCode": "04-14-03", "claimRisk": false, "note": "holdout from 04-14-03"}
+{"id": "HII07", "text": "内窥镜手术中用于钳夹组织的内窥镜用组织钳。", "expectedBand": "II", "expectedCode": "02-04-09", "claimRisk": false, "note": "holdout from 02-04-09"}
+{"id": "HII08", "text": "用于对缺氧患者进行输氧的输氧面罩。", "expectedBand": "II", "expectedCode": "08-06-14", "claimRisk": false, "note": "holdout from 08-06-14"}
+{"id": "HII09", "text": "心血管介入手术中与球囊扩张导管连接、显示压力并充盈收缩球囊的充压装置。", "expectedBand": "II", "expectedCode": "03-13-17", "claimRisk": false, "note": "holdout from 03-13-17"}
+{"id": "HII10", "text": "用于牙科种植手术的牙科种植用设备。", "expectedBand": "II", "expectedCode": "17-03-07", "claimRisk": false, "note": "holdout from 17-03-07"}
+{"id": "HII11", "text": "用于治疗足底筋膜炎、网球肘和肩周炎的冲击波治疗设备。", "expectedBand": "II", "expectedCode": "09-04-05", "claimRisk": false, "note": "holdout from 09-04-05"}
+{"id": "HII12", "text": "用于检查视网膜小视野的间接检眼镜。", "expectedBand": "II", "expectedCode": "16-04-09", "claimRisk": false, "note": "holdout from 16-04-09"}
+{"id": "HII13", "text": "安装在内窥镜先端部、用于保持内窥镜视野的内窥镜先端帽。", "expectedBand": "II", "expectedCode": "06-16-05", "claimRisk": false, "note": "holdout from 06-16-05"}
+{"id": "HII14", "text": "用于新生儿听力筛查以及婴幼儿和成人听力评估的耳声发射仪。", "expectedBand": "II", "expectedCode": "07-05-03", "claimRisk": false, "note": "holdout from 07-05-03"}
+{"id": "HII15", "text": "通过有线或无线局域网络对床旁和遥测监护设备生命体征信息进行中央监护的系统。", "expectedBand": "II", "expectedCode": "07-08-03", "claimRisk": false, "note": "holdout from 07-08-03"}
+{"id": "HII16", "text": "用于探测器官中放射性随时间动态变化以判断甲状腺或肾功能的测量设备。", "expectedBand": "II", "expectedCode": "07-06-02", "claimRisk": false, "note": "holdout from 07-06-02"}
+{"id": "HII17", "text": "用于建立腰椎后路手术通道的脊柱手术通道器械。", "expectedBand": "II", "expectedCode": "04-17-13", "claimRisk": false, "note": "holdout from 04-17-13"}
+{"id": "HII18", "text": "对皮肤施加低电压、通过电极与皮肤间电化学反应产生的电流变化为临床诊断提供依据的电导分析仪。", "expectedBand": "II", "expectedCode": "07-03-10", "claimRisk": false, "note": "holdout from 07-03-10"}
+{"id": "HII19", "text": "用于检查乳腺增生、乳腺炎症及良恶性肿瘤等乳房疾病的红外线乳腺诊断仪。", "expectedBand": "II", "expectedCode": "06-13-02", "claimRisk": false, "note": "holdout from 06-13-02"}
+{"id": "HII20", "text": "用于浅表良性血管与色素性病变辅助治疗、辅助消炎镇痛和加速伤口愈合的红光治疗设备。", "expectedBand": "II", "expectedCode": "09-03-05", "claimRisk": false, "note": "holdout from 09-03-05"}
+{"id": "HIII01", "text": "介入手术中用于临时封堵外周血管或神经血管、控制血流的封堵球囊。", "expectedBand": "III", "expectedCode": "03-13-09", "claimRisk": false, "note": "holdout from 03-13-09"}
+{"id": "HIII02", "text": "与适配试剂配合使用，用于ABO/Rh血型检测、交叉配血和不规则抗体检测的血型分析仪器。", "expectedBand": "III", "expectedCode": "22-01-01", "claimRisk": false, "note": "holdout from 22-01-01"}
+{"id": "HIII03", "text": "与适配试剂配合使用，用于分析样本DNA或RNA并检测基因数量和序列变化的基因测序仪器。", "expectedBand": "III", "expectedCode": "22-05-01", "claimRisk": false, "note": "holdout from 22-05-01"}
+{"id": "HIII04", "text": "用于补偿天然软组织损伤的运动损伤软组织置换植入物。", "expectedBand": "III", "expectedCode": "13-02-02", "claimRisk": false, "note": "holdout from 13-02-02"}
+{"id": "HIII05", "text": "用于椎间盘置换术、恢复相邻椎体节段支撑和相对运动的椎间盘假体。", "expectedBand": "III", "expectedCode": "13-03-05", "claimRisk": false, "note": "holdout from 13-03-05"}
+{"id": "HIII06", "text": "用于控制气流以改善肺气肿患者肺功能并减少漏气的支气管内活瓣。", "expectedBand": "III", "expectedCode": "13-09-07", "claimRisk": false, "note": "holdout from 13-09-07"}
+{"id": "HIII07", "text": "用于血管内回收异物的血管内回收装置。", "expectedBand": "III", "expectedCode": "03-13-22", "claimRisk": false, "note": "holdout from 03-13-22"}
+{"id": "HIII08", "text": "用于向人体血液供氧、把静脉血转换为动脉血的氧合器。", "expectedBand": "III", "expectedCode": "10-06-01", "claimRisk": false, "note": "holdout from 10-06-01"}
+{"id": "HIII09", "text": "用于骨折内固定、植入骨髓腔内并由螺钉连接固定的金属髓内装置。", "expectedBand": "III", "expectedCode": "13-01-04", "claimRisk": false, "note": "holdout from 13-01-04"}
+{"id": "HIII10", "text": "手术中植入体内、用于创面渗血区止血和急救止血并填充腔隙的可吸收外科止血材料。", "expectedBand": "III", "expectedCode": "14-08-01", "claimRisk": false, "note": "holdout from 14-08-01"}
+{"id": "HIII11", "text": "用于夹闭房颤患者左心耳的心耳夹。", "expectedBand": "III", "expectedCode": "13-07-09", "claimRisk": false, "note": "holdout from 13-07-09"}
+{"id": "HIII12", "text": "用于插入动脉或静脉以扩张血管系统或某些植入物的球囊扩张导管。", "expectedBand": "III", "expectedCode": "03-13-06", "claimRisk": false, "note": "holdout from 03-13-06"}
+{"id": "HIII13", "text": "用于神经外科和颌面外科手术中骨折固定的颅颌面固定器械及附件。", "expectedBand": "III", "expectedCode": "13-06-03", "claimRisk": false, "note": "holdout from 13-06-03"}
+{"id": "HIII14", "text": "配合已生成的手术计划方案、辅助外科手术导航的手术导航系统。", "expectedBand": "III", "expectedCode": "01-07-01", "claimRisk": false, "note": "holdout from 01-07-01"}
+{"id": "HIII15", "text": "用于髌骨骨折固定的髌骨爪。", "expectedBand": "III", "expectedCode": "04-13-01", "claimRisk": false, "note": "holdout from 04-13-01"}
+{"id": "HIII16", "text": "用于向血管内注入造影液、进行血管内造影的造影球囊。", "expectedBand": "III", "expectedCode": "03-13-08", "claimRisk": false, "note": "holdout from 03-13-08"}
+{"id": "HIII17", "text": "用于通过3D打印技术制作金属烤瓷冠桥、全瓷冠桥等定制式义齿的增材制造用金属陶瓷材料。", "expectedBand": "III", "expectedCode": "17-06-07", "claimRisk": false, "note": "holdout from 17-06-07"}
+{"id": "HIII18", "text": "用于产生和维持眼内手术空间、保护眼内组织的眼用粘弹剂。", "expectedBand": "III", "expectedCode": "16-07-04", "claimRisk": false, "note": "holdout from 16-07-04"}
+{"id": "HIII19", "text": "用于矫正或修正人眼视力的接触镜。", "expectedBand": "III", "expectedCode": "16-06-01", "claimRisk": false, "note": "holdout from 16-06-01"}
+{"id": "HIII20", "text": "植入牙槽骨内、为义齿等修复体提供固定或支撑以恢复咀嚼功能的牙种植体。", "expectedBand": "III", "expectedCode": "17-08-01", "claimRisk": false, "note": "holdout from 17-08-01"}
+{"id": "HN01", "text": "瑜伽轮，用于拉伸和平衡训练。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}
+{"id": "HN02", "text": "健身壶铃，用于力量训练。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}
+{"id": "HN03", "text": "瑜伽砖，用于辅助拉伸。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}
+{"id": "HN04", "text": "健身弹力带，用于力量训练和拉伸。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}
+{"id": "HN05", "text": "泡沫按摩滚轴，用于运动后肌肉放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN06", "text": "遮光睡眠眼罩，用于睡觉时遮挡光线。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical sleep aid"}
+{"id": "HN07", "text": "隔音耳塞，用于睡眠降噪和日常护耳。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical sleep aid"}
+{"id": "HN08", "text": "运动发带，用于运动时吸汗。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical sports accessory"}
+{"id": "HN09", "text": "冷敷眼罩，用于日常眼部降温和放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN10", "text": "颈部热敷围巾，用于日常颈部保暖和放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN11", "text": "香薰加湿器，用于室内加湿和香氛放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "household"}
+{"id": "HN12", "text": "头皮按摩器，用于洗头和头皮放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN13", "text": "便携按摩坐垫，用于久坐后臀部和腰部放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN14", "text": "足底按摩滚轮，用于足部放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN15", "text": "智能跳绳，记录跳绳次数和运动时长，用于健身锻炼。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}
+{"id": "HN16", "text": "体脂夹，用于健身人群夹测皮下脂肪厚度作为健身参考。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}
+{"id": "HN17", "text": "口腔清洁冲牙器，用于日常口腔清洁。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "daily hygiene"}
+{"id": "HN18", "text": "电动牙刷，用于日常牙齿清洁。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "daily hygiene"}
+{"id": "HN19", "text": "家用冰敷袋，用于运动后局部降温放松。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical wellness"}
+{"id": "HN20", "text": "平衡垫，用于健身平衡和核心训练。", "expectedBand": "NONE", "expectedCode": null, "claimRisk": false, "note": "non-medical fitness"}

@@ -31,7 +31,7 @@ npm run eval:annotator
 | High-confidence precision | 18 / 19 · 94.7% (coverage 23.7%) | **18 / 18 · 100%** (coverage 22.5%) |
 | Claim-risk flag, 8 extra probes | 8 / 8 flags correct; 7 / 8 band correct | 8 / 8 flags; 7 / 8 band |
 
-**Read the 100% with care.** The four first-run band misses were fixed after seeing them: an accessory lane for blood-pressure cuffs, ECG lead wires and imaging plates, and negation-aware handling of "not intended for disease diagnosis". Those are general rules, not id checks, but this 80-case set is now a development set rather than a held-out test. A fresh held-out set is still needed before claiming general accuracy.
+**Read the 100% with care.** The four first-run band misses were fixed after seeing them: an accessory lane for blood-pressure cuffs, ECG lead wires and imaging plates, and negation-aware handling of "not intended for disease diagnosis". Those are general rules, not id checks, but this 80-case set is now a development set rather than a held-out test. The frozen holdout below is the generalization number; an author-independent holdout is still needed.
 
 ## Independent second annotator
 
@@ -43,6 +43,24 @@ The remaining twelve code misses were closed on 2026-12-31. Eleven were generic 
 
 Claim-risk probes: the 8/8 flag result looks clean, but one probe (`C03`, ECG AI diagnostic software) is flagged correctly while its band drops to Class II because the catalogue match outvotes the software signal. The flag and the band are separate decisions and should not be read as one score.
 
+## Frozen holdout (first run, 2026-12-31)
+
+`holdout_cases.jsonl` is a second 80-case set, twenty per band, written before its first run and frozen with SHA-256 `913ff38dcec4dc700953ee2fd20b4fe933d4dad17c9ff7bf4f001ad4986e2199` (`HOLDOUT_PROTOCOL.md` records the freeze time and rules). It has not been used for rule tuning. First run with `EVAL_CASES=evaluation/holdout_cases.jsonl EVAL_OUT=evaluation/holdout_results.json npm run eval`:
+
+| Measure | First run |
+| --- | --- |
+| Band accuracy, all 80 | 69 / 80 · 86.3% |
+| Class I | 17 / 20 |
+| Class II | 20 / 20 |
+| Class III | 17 / 20 |
+| Out of scope | 15 / 20 |
+| Class III underclassified as I or II | 3 / 20 · 15% (HIII03, HIII15, HIII17) |
+| Exact catalogue code | 48 / 60 · 80.0% |
+| High-confidence precision | 17 / 19 · 89.5% (coverage 23.75%) |
+| Out-of-scope wellness items called devices | 5 / 20 |
+
+The three undercalled Class III cases are a gene sequencer (called Class II), a patellar claw (called Class I), and a 3D-printed dental ceramic (called Class II). The five out-of-scope misses are yoga wheel, yoga brick, sports headband, water flosser and electric toothbrush. The full rows and 18 detailed mismatches are in `holdout_results.json`. This is the honest generalization number; the 80/80 development score should not be quoted as held-out accuracy.
+
 ## What would make it stronger
 
-Expected labels from human regulatory reviewers or NMPA classification opinions, a held-out set written by someone who has not read `classify.js`, and a regulatory-council check of the catalogue snapshot date and entries.
+Expected labels from human regulatory reviewers or NMPA classification opinions, a holdout written by someone who has not read `classify.js` (this one was written in the same session, so it is frozen but not author-independent), and a regulatory-council check of the catalogue snapshot date and entries.

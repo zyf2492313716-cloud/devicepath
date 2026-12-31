@@ -37,7 +37,11 @@ class BridgeActions {
       execute(args) {
         const t = String(args.text || "").trim();
         lastQuery = t;
-        lastResult = t.length < 3 ? { ok: false, error: "Describe the device in at least a few words." } : classify(t);
+        lastResult = t.length < 3
+          ? { ok: false, error: "Describe the device in at least a few words." }
+          : t.length > 1200
+            ? { ok: false, error: "Keep the description under 1200 characters." }
+            : classify(t);
         return lastResult;
       }
     };

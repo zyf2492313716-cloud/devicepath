@@ -18,14 +18,14 @@ Live site: https://zyf2492313716-cloud.github.io/devicepath/
 
 A separate caller site, **DevicePath Field Desk**, shows DevicePath being used by another agentic website rather than only by its own page. The Field Desk asks its own model to turn a plain description into one sentence, shows a consent card naming DevicePath and the request, then loads DevicePath's published network and runs its read-only bridge actions on DevicePath's origin.
 
-- Field Desk live page (GitHub Pages, same origin as DevicePath): https://zyf2492313716-cloud.github.io/devicepath/peer/
-- Cross-origin Field Desk (raw.githack production URL, tracks the `fielddesk` branch): https://raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html
+- Field Desk live page (dedicated GitHub Pages site, always a different origin from DevicePath): https://zyf2492313716-cloud.github.io/devicepath-fielddesk/
+- Same-origin mirror inside the DevicePath site: https://zyf2492313716-cloud.github.io/devicepath/peer/
 - DevicePath live page: https://zyf2492313716-cloud.github.io/devicepath/
 - Source and call path: [`peer/README.md`](peer/README.md)
 
-On the cross-origin copy the runtime shows a consent card naming `zyf2492313716-cloud.github.io` before calling DevicePath. The CDN may show a one-time "Open the page" notice first; the page itself is static. A real run on 2026-12-31 from that copy, on a real model (`claude-haiku-4-5-20251001`), showed the consent card and returned Class II · registration, catalogue 22-02-02, medium confidence for a home-use blood glucose meter. Screenshots: [`docs/screenshots/peer-consent.png`](docs/screenshots/peer-consent.png) and [`docs/screenshots/peer-result.png`](docs/screenshots/peer-result.png).
+Because the dedicated Field Desk site is cross-origin, the runtime always shows a consent card naming `zyf2492313716-cloud.github.io` before calling DevicePath. A real run on 2026-12-31 from the earlier cross-origin copy, on a real model (`claude-haiku-4-5-20251001`), showed the consent card and returned Class II · registration, catalogue 22-02-02, medium confidence for a home-use blood glucose meter. Screenshots: [`docs/screenshots/peer-consent.png`](docs/screenshots/peer-consent.png) and [`docs/screenshots/peer-result.png`](docs/screenshots/peer-result.png). The dedicated site is a separate repository seeded from `peer/`; its files are tracked in the `devicepath-fielddesk` repo.
 
-`allowed_peers` stays empty in this root manifest because DevicePath is the callee here, not the caller; the Field Desk's own manifest lists `https://zyf2492313716-cloud.github.io` as its only allowed peer.
+`allowed_peers` stays empty in this root manifest because DevicePath is the callee here, not the caller; the Field Desk's own manifest lists only `https://zyf2492313716-cloud.github.io` as its allowed peer. `tests/policy.test.mjs` checks that allowlist against an unrelated origin, an HTTP downgrade and a suffix attack, checks that the root manifest allows no peers, and checks that every bridge action is read-only with bounded input. The trust boundary and remaining gaps are written in [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
 
 ## What it does
 
@@ -38,21 +38,23 @@ On the cross-origin copy the runtime shows a consent card naming `zyf2492313716-
 
 ## Evaluation
 
-`npm run eval` runs 80 frozen catalogue-grounded cases, twenty in each band (Class I, Class II, Class III, out of scope), plus eight separate claim-risk wording probes. Cases were written on 2026-12-31 from named NMPA catalogue entries and explicit non-disease wellness uses, before the first run.
+Two sets of 80 catalogue-grounded cases, twenty in each band (Class I, Class II, Class III, out of scope). Both were written from named NMPA catalogue entries and explicit non-disease wellness uses. The table separates the development set, which the rules were tuned on, from the frozen holdout, which has been run once and not edited since.
 
-| Measure | Result |
-| --- | --- |
-| Band accuracy, all 80 | 80 / 80 · 100% (first run: 76 / 80) |
-| Class I / II / III / out of scope | 100% / 100% / 100% / 100% |
-| Class III underclassified | 0 / 20 |
-| Exact catalogue code | 60 / 60 · 100% (first pass: 45 / 60; four general rule fixes brought it to 48 / 60, then named family entries closed the remaining twelve) |
-| High-confidence precision | 100% at 22.5% coverage |
-| Claim-risk wording probes | 8 / 8 flags correct; 7 / 8 band correct |
-| Independent model annotator | 80 / 80 agreement with frozen bands, blind to labels and engine |
+| Measure | Development set | Frozen holdout, first run |
+| --- | --- | --- |
+| Band accuracy, all 80 | 80 / 80 · 100% | 69 / 80 · 86.3% |
+| Class I / II / III / out of scope | 100% / 100% / 100% / 100% | 85% / 100% / 85% / 75% |
+| Class III underclassified | 0 / 20 | 3 / 20 (HIII03 → II, HIII15 → I, HIII17 → II) |
+| Exact catalogue code | 60 / 60 · 100% | 48 / 60 · 80% |
+| High-confidence precision | 100% at 22.5% coverage | 17 / 19 · 89.5% precision at 23.75% coverage |
+| Out-of-scope wellness products called devices | 0 / 20 | 5 / 20 |
+| Claim-risk wording probes | 8 / 8 flags, 8 / 8 bands | not run on holdout |
 
-The first run scored 76 / 80; four band misses were then fixed with general rules (an accessory lane for cuffs, ECG lead wires and imaging plates; negation-aware handling of "not intended for disease diagnosis"), so this frozen set is now a development set, not a held-out test. A blind model annotator (`gpt-6.3-astra`, given only descriptions and a four-band rubric) was collected before those fixes and agreed with the frozen labels on 80 / 80, including all four engine misses. That checks the labels against a second implementation, not against a human regulator. One frozen label (`III17`) was corrected from `6840-01-064` to `6840-01-070` after the catalogue was re-read: `-064` is Anti-HBe, `-070` is HBV nucleic acid; the engine had already returned `-070`. Full protocol, confusion matrix, annotator details and remaining limits: [`evaluation/README.md`](evaluation/README.md), [`evaluation/second_annotator.md`](evaluation/second_annotator.md); sources and scope: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+The development set began at 76 / 80. Four band misses were then fixed with general rules (an accessory lane for cuffs, ECG lead wires and imaging plates; negation-aware handling of "not intended for disease diagnosis"), so that set is a regression benchmark, not a held-out test. A blind model annotator (`gpt-6.3-astra`, given only descriptions and a four-band rubric) was collected before those fixes and agreed with the frozen development labels on 80 / 80, including all four engine misses. That checks the labels against a second implementation, not against a human regulator. One frozen development label (`III17`) was corrected from `6840-01-064` to `6840-01-070` after the catalogue was re-read: `-064` is Anti-HBe, `-070` is HBV nucleic acid; the engine had already returned `-070`.
 
-These labels come from the same catalogue the engine reads. This is a regression benchmark, not an independent clinical validation or an NMPA decision. Human regulatory labels and a fresh held-out set are still the next step.
+The holdout was written before its first run on 2026-12-31, hashed (`evaluation/holdout_cases.jsonl`, SHA-256 `913ff38dcec4dc700953ee2fd20b4fe933d4dad17c9ff7bf4f001ad4986e2199`), and has not been used for rule tuning. Its misses are the honest current limit: three Class III devices are undercalled (a gene sequencer called Class II, a patellar claw called Class I, a 3D-printed dental ceramic called Class II) and five wellness items (yoga wheel, yoga block, sports headband, water flosser, electric toothbrush) are called devices. The full failure list is in `evaluation/holdout_results.json`. Run it with `EVAL_CASES=evaluation/holdout_cases.jsonl EVAL_OUT=evaluation/holdout_results.json npm run eval`; the protocol is in `evaluation/HOLDOUT_PROTOCOL.md`. Full development protocol, confusion matrix, annotator details and remaining limits: [`evaluation/README.md`](evaluation/README.md), [`evaluation/second_annotator.md`](evaluation/second_annotator.md); sources and scope: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+
+These labels come from the same catalogue the engine reads. Even the frozen holdout is a catalogue-grounded benchmark, not an independent clinical validation or an NMPA decision. Human regulatory labels remain the next step.
 
 ## MCP server (stdio)
 
@@ -97,7 +99,7 @@ There is no build step for the page itself. It is plain ES modules and a static 
 npm test
 ```
 
-The suite runs the classifier on representative Class II, Class III and out-of-scope descriptions, checks that every result carries dossier gaps, and exercises the inbound bridge actions (`classify_device` and `get_precheck_state`) including the too-short-query error path. It runs in Node with no network access. `npm run eval` runs the frozen 80-case evaluation and writes `evaluation/results.json`.
+The suite has 19 passing tests. It runs the classifier on representative Class II, Class III and out-of-scope descriptions, checks that every result carries dossier gaps, exercises the inbound bridge actions (`classify_device` and `get_precheck_state`) including the too-short and over-long query error paths, and runs the peer-policy and read-only checks in `tests/policy.test.mjs`. It runs in Node with no network access. `npm run eval` runs the 80-case development evaluation and writes `evaluation/results.json`; the frozen holdout uses `EVAL_CASES=evaluation/holdout_cases.jsonl EVAL_OUT=evaluation/holdout_results.json npm run eval`.
 
 `allowed_peers` is empty because DevicePath does not call other sites. The bridge is the other direction: `bridge/bridge-actions.js` sets `callerOrigins: ["*"]`, so another agentic site can load DevicePath as a partner and call its read-only actions. The action is stateless apart from the latest bridge call; the visitor's page and key are never loaded inside the bridge frame.
 

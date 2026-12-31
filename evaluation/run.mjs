@@ -1,9 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { classify } from "../classify.js";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const cases = fs.readFileSync(path.join(here, "cases.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+const casesPath = process.env.EVAL_CASES ? path.resolve(process.env.EVAL_CASES) : path.join(here, "cases.jsonl");
+const outPath = process.env.EVAL_OUT ? path.resolve(process.env.EVAL_OUT) : path.join(here, "results.json");
+const cases = fs.readFileSync(casesPath, "utf8").trim().split("\n").map((l) => JSON.parse(l));
 const rows = cases.map((c) => {
   const r = classify(c.text);
   return {
@@ -33,6 +36,8 @@ const claimRows = rows.filter((r) => r.claimRisk);
 const flagRows = rows.filter((r) => r.claimFlag);
 const summary = {
   generated: new Date().toISOString().slice(0, 10),
+  casesFile: path.basename(casesPath),
+  casesSha256: crypto.createHash("sha256").update(fs.readFileSync(casesPath)).digest("hex"),
   protocol: "Catalogue-grounded evaluation. Cases written from NMPA catalogue entries and common consumer-wellness use descriptions; expected band is the catalogue class of the named entry (or NONE for explicit non-disease wellness products). Not an official NMPA decision and not independent clinical validation.",
   total: rows.length,
   classAccuracy: +(rows.filter((r) => r.predictedBand === r.expectedBand).length / rows.length).toFixed(3),
@@ -63,5 +68,5 @@ if (fs.existsSync(probePath)) {
   };
   summary.claimRiskProbe = probe;
 }
-fs.writeFileSync(path.join(here, "results.json"), JSON.stringify({ summary, rows, probe }, null, 2));
+fs.writeFileSync(outPath, JSON.stringify({ summary, rows, probe }, null, 2));
 console.log(JSON.stringify(summary, null, 2));

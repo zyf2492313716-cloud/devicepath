@@ -1,6 +1,8 @@
 {
   "summary": {
     "generated": "2026-12-31",
+    "casesFile": "cases.jsonl",
+    "casesSha256": "154f5817de8cb37d760502ddd8721fdefe3b735d6f3f61edc94a61e0aa35ea2c",
     "protocol": "Catalogue-grounded evaluation. Cases written from NMPA catalogue entries and common consumer-wellness use descriptions; expected band is the catalogue class of the named entry (or NONE for explicit non-disease wellness products). Not an official NMPA decision and not independent clinical validation.",
     "total": 80,
     "classAccuracy": 1,
@@ -84,7 +86,7 @@
     "failures": [],
     "claimRiskProbe": {
       "n": 8,
-      "bandCorrect": 7,
+      "bandCorrect": 8,
       "flagCorrect": 8,
       "rows": [
         {
@@ -107,7 +109,7 @@
           "id": "C03",
           "text": "心电图人工智能辅助诊断软件，自动识别房颤并输出诊断结论。",
           "expectedBand": "III",
-          "predictedBand": "II",
+          "predictedBand": "III",
           "expectedFlag": true,
           "flagged": true
         },
@@ -1278,7 +1280,7 @@
   ],
   "probe": {
     "n": 8,
-    "bandCorrect": 7,
+    "bandCorrect": 8,
     "flagCorrect": 8,
     "rows": [
       {
@@ -1301,7 +1303,7 @@
         "id": "C03",
         "text": "心电图人工智能辅助诊断软件，自动识别房颤并输出诊断结论。",
         "expectedBand": "III",
-        "predictedBand": "II",
+        "predictedBand": "III",
         "expectedFlag": true,
         "flagged": true
       },
