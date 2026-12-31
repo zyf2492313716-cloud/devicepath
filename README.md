@@ -52,6 +52,16 @@ The four band misses are three Class I accessories read as their parent Class II
 
 These labels come from the same catalogue the engine reads. This is a regression benchmark, not an independent clinical validation or an NMPA decision. The next step is independent expected labels and a held-out set written by someone who has not read the engine.
 
+## MCP server (stdio)
+
+The same read-only actions are also published as a public MCP server, with no key, no account and no network call:
+
+```bash
+npx -y github:zyf2492313716-cloud/devicepath
+```
+
+It speaks MCP over stdio and exposes `classify_device` and `get_precheck_state` with the same schemas as the website bridge. In an MCP client, add a stdio server whose command is `npx` and arguments are `-y`, `github:zyf2492313716-cloud/devicepath`. The classifier and catalogue ship inside the package, so the server runs locally and nothing leaves the client. `npm test` starts the server and exercises initialize, tools/list and both tools. This is a local process facade, not a hosted HTTP endpoint; `agent-mcp.json` records the same contract for agent directories.
+
 ## The agentic web surface
 
 | File | Purpose |
@@ -61,6 +71,7 @@ These labels come from the same catalogue the engine reads. This is a regression
 | `links.json` | Peer-network link map |
 | `bridge/action-bridge.js` | Read-only actions shared with calling sites |
 | `site-actions.js` | Page-local actions registered with the browser runtime |
+| `mcp/server.mjs` | Public stdio MCP facade over the same bridge actions |
 
 The network is public by design. Its instructions and tool schemas are the interoperability surface, not a confidentiality boundary. Nothing a visitor types leaves the page except the messages the visitor's own browser sends to their chosen model provider.
 
