@@ -87,6 +87,11 @@ const HIGH_RISK_WORDS = /植入|导管|球囊|支架|封堵器|接触镜|隐形�
 // Common product families where a pure text match tends to grab a neighbouring
 // catalogue entry. Each entry names the entry a reviewer would expect first.
 const ALIASES = [
+  // Accessory lane first: a sleeve, lead wire or imaging plate is its own low-risk entry,
+  // even when the description names the parent monitor, ECG machine or X-ray unit it serves.
+  { re: /血压袖带|无创血压袖带/, code: "07-10-06", name: "无创血压袖带", cls: "I" },
+  { re: /心电导联线|导联线/, code: "07-10-07", name: "心电导联线", cls: "I" },
+  { re: /影像板/, not: /成像装置$/, code: "06-04-07", name: "影像板", cls: "I" },
   { re: /动态血糖|连续血糖|CGM|皮下植入.*血糖/, code: "07-04-03", name: "动态血糖/葡萄糖监测设备", cls: "III" },
   { re: /血糖|葡萄糖|glucose|blood sugar/i, code: "22-02-02", name: "血糖及血糖相关参数分析仪器", cls: "II" },
   { re: /心电|心电图|ECG|EKG|electrocardiogram|心律/i, not: /植入|implant/i, code: "07-03-01", name: "心电测量、分析设备", cls: "II" },
@@ -129,7 +134,10 @@ export function classify(rawText) {
   const isIvd = SIGNALS.ivd.test(text) || (best && best.item.s === "ivd");
   const isImplant = SIGNALS.implant.test(text);
   const isActiveTreat = SIGNALS.activeTreat.test(text) && /治疗|手术|切割|凝血|消融/.test(text);
-  const isWellness = SIGNALS.wellness.test(text) && !SIGNALS.disease.test(text);
+  // "Not intended for disease diagnosis" is a scope disclaimer, not a disease claim.
+  const scopeDisclaimed = /不用于(?:疾病)?(?:诊断|治疗)|非诊断|不作诊断|不是医疗器械|not (?:for|intended for) (?:medical )?diagnosis|not a medical device/i.test(text);
+  const diseaseText = scopeDisclaimed ? text.replace(/不用于(?:疾病)?(?:诊断|治疗)|非诊断|不作诊断|不是医疗器械|not (?:for|intended for) (?:medical )?diagnosis|not a medical device/gi, "") : text;
+  const isWellness = SIGNALS.wellness.test(text) && !SIGNALS.disease.test(diseaseText);
   const isSoftware = SIGNALS.software.test(text);
 
   let band = "II";

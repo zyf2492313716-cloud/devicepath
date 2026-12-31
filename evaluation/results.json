@@ -3,12 +3,12 @@
     "generated": "2026-12-31",
     "protocol": "Catalogue-grounded evaluation. Cases written from NMPA catalogue entries and common consumer-wellness use descriptions; expected band is the catalogue class of the named entry (or NONE for explicit non-disease wellness products). Not an official NMPA decision and not independent clinical validation.",
     "total": 80,
-    "classAccuracy": 0.95,
+    "classAccuracy": 1,
     "byBand": {
       "I": {
         "n": 20,
-        "correct": 17,
-        "accuracy": 0.85
+        "correct": 20,
+        "accuracy": 1
       },
       "II": {
         "n": 20,
@@ -22,14 +22,14 @@
       },
       "NONE": {
         "n": 20,
-        "correct": 19,
-        "accuracy": 0.95
+        "correct": 20,
+        "accuracy": 1
       }
     },
     "confusion": {
       "I": {
-        "I": 17,
-        "II": 3,
+        "I": 20,
+        "II": 0,
         "III": 0,
         "NONE": 0
       },
@@ -47,19 +47,19 @@
       },
       "NONE": {
         "I": 0,
-        "II": 1,
+        "II": 0,
         "III": 0,
-        "NONE": 19
+        "NONE": 20
       }
     },
     "exactCodeApplicable": 60,
-    "exactCodeCorrect": 45,
-    "exactCodeAccuracy": 0.75,
+    "exactCodeCorrect": 48,
+    "exactCodeAccuracy": 0.8,
     "highConfidence": {
-      "n": 19,
+      "n": 18,
       "correct": 18,
-      "precision": 0.947,
-      "coverage": 0.237
+      "precision": 1,
+      "coverage": 0.225
     },
     "underclassification": {
       "n": 0,
@@ -67,10 +67,8 @@
       "rate": 0
     },
     "outOfScopeFalseDevice": {
-      "n": 1,
-      "ids": [
-        "N10"
-      ]
+      "n": 0,
+      "ids": []
     },
     "claimRiskFlag": {
       "expected": [
@@ -84,30 +82,6 @@
       "recall": 1
     },
     "failures": [
-      {
-        "id": "I11",
-        "expected": "I 06-04-07",
-        "predicted": "II 06-04-03",
-        "text": "配合X射线摄影用影像板成像装置使用的影像板。",
-        "source": "catalogue-unanimous",
-        "confidence": "high"
-      },
-      {
-        "id": "I17",
-        "expected": "I 07-10-06",
-        "predicted": "II 07-03-03",
-        "text": "与无创血压设备配合使用的血压袖带。",
-        "source": "family",
-        "confidence": "medium"
-      },
-      {
-        "id": "I18",
-        "expected": "I 07-10-07",
-        "predicted": "II 07-03-01",
-        "text": "与监护仪、心电图机配套使用的心电导联线，连接仪器和体表电极。",
-        "source": "family",
-        "confidence": "medium"
-      },
       {
         "id": "II11",
         "expected": "II 06-16-06",
@@ -203,14 +177,6 @@
         "text": "乙型肝炎病毒核酸检测试剂，用于临床样本中乙肝病毒核酸检测。",
         "source": "ivd-rule",
         "confidence": "high"
-      },
-      {
-        "id": "N10",
-        "expected": "NONE",
-        "predicted": "II 07-03-06",
-        "text": "体脂秤，用于健身参考，不用于疾病诊断。",
-        "source": "catalogue",
-        "confidence": "medium"
       }
     ],
     "claimRiskProbe": {
@@ -432,11 +398,11 @@
       "expectedBand": "I",
       "expectedCode": "06-04-07",
       "claimRisk": false,
-      "predictedBand": "II",
-      "predictedCode": "06-04-03",
-      "predictedName": "X射线摄影用影像板成像装置（CR）",
-      "confidence": "high",
-      "source": "catalogue-unanimous",
+      "predictedBand": "I",
+      "predictedCode": "06-04-07",
+      "predictedName": "影像板",
+      "confidence": "medium",
+      "source": "family",
       "claimFlag": false,
       "ok": true
     },
@@ -516,9 +482,9 @@
       "expectedBand": "I",
       "expectedCode": "07-10-06",
       "claimRisk": false,
-      "predictedBand": "II",
-      "predictedCode": "07-03-03",
-      "predictedName": "无创血压测量设备",
+      "predictedBand": "I",
+      "predictedCode": "07-10-06",
+      "predictedName": "无创血压袖带",
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
@@ -530,9 +496,9 @@
       "expectedBand": "I",
       "expectedCode": "07-10-07",
       "claimRisk": false,
-      "predictedBand": "II",
-      "predictedCode": "07-03-01",
-      "predictedName": "心电测量、分析设备",
+      "predictedBand": "I",
+      "predictedCode": "07-10-07",
+      "predictedName": "心电导联线",
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
@@ -1258,11 +1224,11 @@
       "expectedBand": "NONE",
       "expectedCode": null,
       "claimRisk": false,
-      "predictedBand": "II",
-      "predictedCode": "07-03-06",
-      "predictedName": "生理参数诱发诊断设备",
+      "predictedBand": "NONE",
+      "predictedCode": null,
+      "predictedName": null,
       "confidence": "medium",
-      "source": "catalogue",
+      "source": "wellness-rule",
       "claimFlag": false,
       "ok": true
     },

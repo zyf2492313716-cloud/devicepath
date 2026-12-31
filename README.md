@@ -41,16 +41,17 @@ On the cross-origin copy the runtime shows a consent card naming `zyf2492313716-
 
 | Measure | Result |
 | --- | --- |
-| Band accuracy | 76 / 80 · 95.0% |
-| Class I / II / III / out of scope | 85% / 100% / 100% / 95% |
+| Band accuracy, all 80 | 80 / 80 · 100% (first run: 76 / 80) |
+| Class I / II / III / out of scope | 100% / 100% / 100% / 100% |
 | Class III underclassified | 0 / 20 |
-| Exact catalogue code | 45 / 60 · 75.0% |
-| High-confidence precision | 94.7% at 23.7% coverage |
+| Exact catalogue code | 48 / 60 · 80.0% |
+| High-confidence precision | 100% at 22.5% coverage |
 | Claim-risk wording probes | 8 / 8 flags correct; 7 / 8 band correct |
+| Independent model annotator | 80 / 80 agreement with frozen bands, blind to labels and engine |
 
-The four band misses are three Class I accessories read as their parent Class II device and one body-fat scale read as a device despite an explicit non-disease sentence. The main code failure is blank codes from implant and active-treatment aliases. Full protocol, confusion matrix and failure analysis: [`evaluation/README.md`](evaluation/README.md); sources and scope: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
+The first run scored 76 / 80; four band misses were then fixed with general rules (an accessory lane for cuffs, ECG lead wires and imaging plates; negation-aware handling of "not intended for disease diagnosis"), so this frozen set is now a development set, not a held-out test. A blind model annotator (`gpt-6.3-astra`, given only descriptions and a four-band rubric) was collected before those fixes and agreed with the frozen labels on 80 / 80, including all four engine misses. That checks the labels against a second implementation, not against a human regulator. Full protocol, confusion matrix, annotator details and remaining code misses: [`evaluation/README.md`](evaluation/README.md), [`evaluation/second_annotator.md`](evaluation/second_annotator.md); sources and scope: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md).
 
-These labels come from the same catalogue the engine reads. This is a regression benchmark, not an independent clinical validation or an NMPA decision. The next step is independent expected labels and a held-out set written by someone who has not read the engine.
+These labels come from the same catalogue the engine reads. This is a regression benchmark, not an independent clinical validation or an NMPA decision. Human regulatory labels and a fresh held-out set are still the next step.
 
 ## MCP server (stdio)
 
