@@ -2,6 +2,13 @@
   "protocol": "nsdeploy-agent-mcp/v1",
   "network": "devicepath",
   "front_man": "devicepath_concierge",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
+  "available": true,
+  "transport": "stdio",
+  "command": "npx -y github:zyf2492313716-cloud/devicepath",
+  "run": "node mcp/server.mjs",
+  "tools": [
+    "classify_device",
+    "get_precheck_state"
+  ],
+  "note": "Public MCP stdio facade over the same read-only bridge actions. It runs the bundled deterministic classifier locally; no key, no network and no data leaves the client. It is a local process facade, not a hosted HTTP endpoint."
 }
