@@ -61,7 +61,7 @@ The same read-only actions are also published as a public MCP server, with no ke
 npx -y github:zyf2492313716-cloud/devicepath
 ```
 
-It speaks MCP over stdio and exposes `classify_device` and `get_precheck_state` with the same schemas as the website bridge. In an MCP client, add a stdio server whose command is `npx` and arguments are `-y`, `github:zyf2492313716-cloud/devicepath`. The classifier and catalogue ship inside the package, so the server runs locally and nothing leaves the client. `npm test` starts the server and exercises initialize, tools/list and both tools. This is a local process facade, not a hosted HTTP endpoint; `agent-mcp.json` records the same contract for agent directories.
+It speaks MCP over stdio and exposes `classify_device` and `get_precheck_state` with the same schemas as the website bridge. An external model client (`gpt-6.3-astra` via OpenDev), given only the `tools/list` output and a glucose-meter question, called `classify_device` and returned Class II · registration, catalogue 22-02-02 (transcript: [`docs/external-client-run.md`](docs/external-client-run.md)). In an MCP client, add a stdio server whose command is `npx` and arguments are `-y`, `github:zyf2492313716-cloud/devicepath`. The classifier and catalogue ship inside the package, so the server runs locally and nothing leaves the client. `npm test` starts the server and exercises initialize, tools/list and both tools. This is a local process facade, not a hosted HTTP endpoint; `agent-mcp.json` records the same contract for agent directories.
 
 ## The agentic web surface
 

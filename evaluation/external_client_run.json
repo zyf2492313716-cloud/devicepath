@@ -1,0 +1,17 @@
+{
+ "model": "gpt-6.3-astra",
+ "user": "What NMPA class would a home-use blood glucose meter get, and what should I file first?",
+ "tools": [
+  "classify_device",
+  "get_precheck_state"
+ ],
+ "calls": [
+  {
+   "name": "classify_device",
+   "arguments": {
+    "text": "Home-use blood glucose meter for measuring blood glucose at home. What NMPA class would it get, and what should I file first?"
+   }
+  }
+ ],
+ "final": "## NMPA classification: Class II\n\nA home-use blood glucose meter would most likely fall under **Class II medical devices**, requiring NMPA registration.\n\n| Item | Preliminary assessment |\n|---|---|\n| NMPA classification | Class II |\n| Regulatory pathway | Registration |\n| Closest catalogue code | 22-02-02 |\n| Catalogue name | 血糖及血糖相关参数分析仪器 (Blood glucose and related parameter analyzers) |\n| Classification confidence | Medium |\n\n## What should you file first?\n\nStart with the following registration dossier items, in this order:\n\n1. **Product Technical Requirements (PTR) and type-test report**\n   - Product technical requirements.\n   - Type-test report from a qualified laboratory.\n\n2. **Clinical evaluation dossier**\n   - Equivalence-based clinical evaluation, or\n   - Written justification for a clinical evaluation exemption.\n\n3. **Quality Management System (QMS) inspection materials**\n\n4. **Supporting research documentation**, as applicable:\n   - Software\n   - Biocompatibility\n   - Sterilization\n\n**Your first priority:** Prepare the Product Technical Requirements and obtain a type-test report from a qualified laboratory.\n\n*This is a first-pass classification assessment, not a regulatory opinion.*"
+}
