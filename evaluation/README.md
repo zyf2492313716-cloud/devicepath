@@ -61,6 +61,8 @@ Claim-risk probes: the 8/8 flag result looks clean, but one probe (`C03`, ECG AI
 
 The three undercalled Class III cases are a gene sequencer (called Class II), a patellar claw (called Class I), and a 3D-printed dental ceramic (called Class II). The five out-of-scope misses are yoga wheel, yoga brick, sports headband, water flosser and electric toothbrush. The full rows and 18 detailed mismatches are in `holdout_results.json`. This is the honest generalization number; the 80/80 development score should not be quoted as held-out accuracy.
 
+The holdout set contains no claim-risk-positive rows, so `claimRiskFlag` in `holdout_results.json` is empty by construction; that is not a missing calculation. Claim-risk flagging is evaluated only by the separate eight-probe file (`claim_risk_probe.jsonl`), reported under `claimRiskProbe`: 8/8 flags correct and 7/8 bands correct. Do not read the empty holdout flag field as a recall failure.
+
 ## What would make it stronger
 
 Expected labels from human regulatory reviewers or NMPA classification opinions, a holdout written by someone who has not read `classify.js` (this one was written in the same session, so it is frozen but not author-independent), and a regulatory-council check of the catalogue snapshot date and entries.

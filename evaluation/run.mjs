@@ -49,7 +49,7 @@ const summary = {
   highConfidence: { n: highRows.length, correct: highCorrect, precision: highRows.length ? +(highCorrect / highRows.length).toFixed(3) : null, coverage: +(highRows.length / rows.length).toFixed(3) },
   underclassification: { n: under.length, ids: under.map((r) => r.id), rate: +(under.length / rows.filter((r) => r.expectedBand === "III").length).toFixed(3) },
   outOfScopeFalseDevice: { n: over.length, ids: over.map((r) => r.id) },
-  claimRiskFlag: { expected: claimRows.map((r) => r.id), flagged: flagRows.map((r) => r.id), recall: claimRows.length ? +(claimRows.filter((r) => r.claimFlag).length / claimRows.length).toFixed(3) : null },
+  claimRiskFlag: { casesWithClaimRisk: claimRows.length, expected: claimRows.map((r) => r.id), flagged: flagRows.map((r) => r.id), recall: claimRows.length ? +(claimRows.filter((r) => r.claimFlag).length / claimRows.length).toFixed(3) : null, note: claimRows.length ? "Evaluated on the claim-risk-positive rows in this cases file; the eight separate wording probes are reported under claimRiskProbe." : "This cases file has no claim-risk-positive rows; claim-risk flagging is evaluated separately in claimRiskProbe (eight wording probes)." },
   failures: rows.filter((r) => r.predictedBand !== r.expectedBand || (r.expectedCode && r.predictedCode !== r.expectedCode)).map((r) => ({ id: r.id, expected: r.expectedBand + (r.expectedCode ? " " + r.expectedCode : ""), predicted: r.predictedBand + (r.predictedCode ? " " + r.predictedCode : ""), text: r.text, source: r.source, confidence: r.confidence }))
 };
 let probe = null;

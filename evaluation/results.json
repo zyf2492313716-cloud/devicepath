@@ -73,6 +73,7 @@
       "ids": []
     },
     "claimRiskFlag": {
+      "casesWithClaimRisk": 2,
       "expected": [
         "III19",
         "III20"
@@ -81,7 +82,8 @@
         "III19",
         "III20"
       ],
-      "recall": 1
+      "recall": 1,
+      "note": "Evaluated on the claim-risk-positive rows in this cases file; the eight separate wording probes are reported under claimRiskProbe."
     },
     "failures": [],
     "claimRiskProbe": {
