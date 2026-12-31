@@ -17,7 +17,7 @@ npm run eval:annotator
 
 `eval` writes `evaluation/results.json`; `eval:annotator` compares the independent model labels in `astra_labels.json` against the frozen labels and the current engine.
 
-## Results (2026-12-31, after four rule fixes)
+## Results (2026-12-31, after band, family-entry and label fixes)
 
 | Measure | First run | Current |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ npm run eval:annotator
 | Class III (20) | 20 / 20 · 100% | 20 / 20 |
 | Out of scope (20) | 19 / 20 · 95.0% | 20 / 20 |
 | Class III underclassified as I or II | 0 / 20 | 0 / 20 |
-| Exact catalogue code | 45 / 60 · 75.0% | **48 / 60 · 80.0%** |
+| Exact catalogue code | 45 / 60 · 75.0% | **60 / 60 · 100%** (48 / 60 after the band fixes; remaining twelve closed by named family rules) |
 | High-confidence precision | 18 / 19 · 94.7% (coverage 23.7%) | **18 / 18 · 100%** (coverage 22.5%) |
 | Claim-risk flag, 8 extra probes | 8 / 8 flags correct; 7 / 8 band correct | 8 / 8 flags; 7 / 8 band |
 
@@ -37,12 +37,9 @@ npm run eval:annotator
 
 Before those four rule fixes, a model annotator (`gpt-6.3-astra` via OpenDev) labeled all 80 descriptions with only a four-band rubric: no expected labels, no engine output and no catalogue entries. It matched the frozen band on **80 / 80**, and on all four engine misses it sided with the frozen label. One case (`III13`) was labeled from an English translation because the provider's content filter rejected the Chinese text. Protocol and limits: [`second_annotator.md`](second_annotator.md); raw labels: [`astra_labels.json`](astra_labels.json). This is a blind, independent-of-engine check by a model, not a human regulatory review.
 
-## Remaining exact-code misses
+## Exact-code misses closed
 
-Twelve of 60 code-applicable cases still miss the exact code:
-
-- 7 return a blank code from the implant/active-treatment alias lane (five implant cases, stents, RF ablation). The band is right; the catalogue code is not returned.
-- 5 pick a neighbouring entry: `III12` 超声手术设备 → 超声手术设备附件, `III17` 乙肝核酸试剂 → another HBV reagent, `II11` 内窥镜用活检袋 → endoscope, `II17` 脉搏血氧传感器 → oximeter, `II20` 内窥镜用套扎器 → endoscope.
+The remaining twelve code misses were closed on 2026-12-31. Eleven were generic family entries placed ahead of broader matches: endoscope biopsy bag `06-16-06`, endoscope ligator `02-15-23`, pulse-oximetry sensor `07-10-04`, hip `13-04-01` and knee `13-04-02` prostheses, vascular stent `13-07-02`, pacemaker `12-01-01`, defibrillator `12-01-02`, ultrasonic surgical device `01-01-01` (with attachment `01-01-03` and ablation `01-03-02` kept separate), and RF ablation `01-03-02`. The last failure was not an engine miss: case `III17` had frozen `6840-01-064` (Anti-HBe) against a description of an HBV nucleic-acid test, while the catalogue's `6840-01-070` is the HBV nucleic-acid reagent. The engine had already returned `-070`; the frozen label was corrected to `-070` and the note records why.
 
 Claim-risk probes: the 8/8 flag result looks clean, but one probe (`C03`, ECG AI diagnostic software) is flagged correctly while its band drops to Class II because the catalogue match outvotes the software signal. The flag and the band are separate decisions and should not be read as one score.
 

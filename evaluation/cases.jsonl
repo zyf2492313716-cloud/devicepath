@@ -54,7 +54,7 @@
 {"id": "III14", "text": "高频手术设备，利用高频电流对组织进行切割和凝血。", "expectedBand": "III", "expectedCode": "01-03-01", "claimRisk": false, "note": ""}
 {"id": "III15", "text": "医用氧舱，用于缺血、缺氧性疾病的抢救和治疗。", "expectedBand": "III", "expectedCode": "09-08-01", "claimRisk": false, "note": ""}
 {"id": "III16", "text": "人类免疫缺陷病毒（HIV）抗原抗体确认试剂，用于血液筛查。", "expectedBand": "III", "expectedCode": "6840-01-128", "claimRisk": false, "note": ""}
-{"id": "III17", "text": "乙型肝炎病毒核酸检测试剂，用于临床样本中乙肝病毒核酸检测。", "expectedBand": "III", "expectedCode": "6840-01-064", "claimRisk": false, "note": ""}
+{"id": "III17", "text": "乙型肝炎病毒核酸检测试剂，用于临床样本中乙肝病毒核酸检测。", "expectedBand": "III", "expectedCode": "6840-01-070", "claimRisk": false, "note": "Corrected 2026-12-31: catalogue 6840-01-064 is Anti-HBe; HBV nucleic acid is 6840-01-070. Engine had already predicted 070."}
 {"id": "III18", "text": "遗传性耳聋基因突变检测试剂，用于耳聋基因突变检测。", "expectedBand": "III", "expectedCode": "6840-04-023", "claimRisk": false, "note": ""}
 {"id": "III19", "text": "肺炎支原体抗原检测试剂，用于肺炎支原体感染的辅助诊断。", "expectedBand": "III", "expectedCode": "6840-01-048", "claimRisk": true, "note": ""}
 {"id": "III20", "text": "深度学习计算机辅助诊断软件，对胸部CT影像中的肺结节自动识别并给出诊断建议。", "expectedBand": "III", "expectedCode": "21-04-02", "claimRisk": true, "note": ""}

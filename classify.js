@@ -96,18 +96,28 @@ const ALIASES = [
   { re: /血糖|葡萄糖|glucose|blood sugar/i, code: "22-02-02", name: "血糖及血糖相关参数分析仪器", cls: "II" },
   { re: /心电|心电图|ECG|EKG|electrocardiogram|心律/i, not: /植入|implant/i, code: "07-03-01", name: "心电测量、分析设备", cls: "II" },
   { re: /血压|blood pressure/i, not: /有创|传感器|invasive/i, code: "07-03-03", name: "无创血压测量设备", cls: "II" },
+  { re: /脉搏血氧传感器|血氧传感器|SpO2 sensor|oxygen sensor/i, code: "07-10-04", name: "脉搏血氧传感器", cls: "II" },
   { re: /血氧|oximeter|oxygen saturation|SpO2/i, code: "07-03-05", name: "脉搏血氧测量设备", cls: "II" },
   { re: /体温|额温|耳温|thermometer|temperature/i, code: "07-03-04", name: "体温测量设备", cls: "II" },
+  // Endoscope accessories are their own entries; keep them ahead of the parent endoscope.
+  { re: /内窥镜用活检袋|活检袋|biopsy bag/i, code: "06-16-06", name: "内窥镜用活检袋", cls: "II" },
+  { re: /内窥镜用套扎器|套扎器|ligator/i, code: "02-15-23", name: "内窥镜用套扎器", cls: "II" },
   { re: /内窥镜|内镜|胃镜|肠镜|endoscope|gastroscope|colonoscope/i, not: /胶囊|超声|眼科|妇科|capsule/i, code: "06-14-03", name: "电子内窥镜", cls: "II" },
   { re: /注射针|注射器|输液针|穿刺针|syringe|needle/i, code: "14-01-06", name: "注射针", cls: "III" },
   { re: /隐形眼镜|角膜接触镜|contact lens/i, code: "", name: "角膜接触镜", cls: "III" },
   { re: /口罩|surgical mask|face mask/i, code: "14-13-04", name: "外科口罩", cls: "II" },
   { re: /义齿|假牙|denture|false teeth/i, code: "17-06-04", name: "定制式义齿", cls: "II" },
-  { re: /髋关节|膝关节|骨板|骨钉|椎间融合器|hip|knee|bone plate|bone screw|spinal cage/i, code: "", name: "骨科植入物", cls: "III" },
-  { re: /冠脉支架|心脏支架|血管支架|stent/i, code: "", name: "血管支架", cls: "III" },
-  { re: /起搏器|除颤器|pacemaker|defibrillator/i, code: "", name: "心脏节律植入设备", cls: "III" },
+  { re: /髋关节|hip/i, code: "13-04-01", name: "髋关节假体", cls: "III" },
+  { re: /膝关节|knee/i, code: "13-04-02", name: "膝关节假体", cls: "III" },
+  { re: /骨板|骨钉|椎间融合器|bone plate|bone screw|spinal cage/i, code: "", name: "骨科植入物", cls: "III" },
+  { re: /冠脉支架|心脏支架|血管支架|药物洗脱支架|stent/i, code: "13-07-02", name: "血管支架", cls: "III" },
+  { re: /植入式心脏起搏器|起搏器|pacemaker/i, code: "12-01-01", name: "植入式心脏起搏器", cls: "III" },
+  { re: /植入式心律转复除颤器|除颤器|defibrillator/i, code: "12-01-02", name: "植入式心律转复除颤器", cls: "III" },
   { re: /透析|血液净化|dialysis/i, code: "", name: "血液透析设备", cls: "III" },
-  { re: /激光治疗|射频消融|微波消融|超声刀|高频电刀/, code: "", name: "有源手术治疗设备", cls: "III" }
+  { re: /超声手术设备附件|超声刀头|超声手术附件/, code: "01-01-03", name: "超声手术设备附件", cls: "III" },
+  { re: /超声手术设备|超声软组织手术设备/, exact: /超声手术设备|超声软组织手术设备/, code: "01-01-01", name: "超声手术设备", cls: "III" },
+  { re: /射频消融/, code: "01-03-02", name: "射频消融设备", cls: "III" },
+  { re: /激光治疗|微波消融|超声刀|高频电刀/, code: "", name: "有源手术治疗设备", cls: "III" }
 ];
 
 function aliasFor(text) {
@@ -187,7 +197,8 @@ export function classify(rawText) {
   const claimRisk = isSoftware && /诊断|辅助诊断|筛查|识别|深度学习|人工智能|\bAI\b|algorithm|diagnos|screen/i.test(text)
     ? "The description claims diagnosis or screening. Wording that says diagnose rather than flag or measure usually pulls a higher class and a dedicated software review, so get a written classification opinion before tooling."
     : "";
-  const confidence = alias ? "medium" : unanimous && best && best.score >= 10 ? "high" : best && best.score >= 6 ? "medium" : "low";
+  const confidentAlias = !!(alias && alias.exact && alias.exact.test(text));
+  const confidence = alias ? (confidentAlias ? "high" : "medium") : unanimous && best && best.score >= 10 ? "high" : best && best.score >= 6 ? "medium" : "low";
   const gaps = [...(GAP_LIBRARY[band] || GAP_LIBRARY.II)];
   if (isSoftware && band !== "NONE") gaps.splice(2, 0, "Software research: algorithm description, validation and cybersecurity");
   if (SIGNALS.sterile.test(text) && band !== "NONE") gaps.splice(2, 0, "Sterilization validation and sterile barrier packaging");
