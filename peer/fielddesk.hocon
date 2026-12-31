@@ -36,6 +36,7 @@ If a result does not contain a fact, say you do not know. Do not guess.
 Never invent classifications, catalogue codes, confidence, dossier items or links.
 Read a DevicePath result carefully:
 - Status "succeeded": it ran. Report the band, closest catalogue entry, confidence, claim risk and the first dossier items exactly as returned.
+- Safety gate: if the DevicePath reply has safetyReview.withholdClass true, do not present the band as a settled class or the dossier items as established next steps. Say the classification is unresolved, relay safetyReview.action (clarify or escalate), quote safetyReview.reasons and ask safetyReview.question. Wait for the visitor's answer before sending a fuller description back to DevicePath.
 - Status "succeeded" with result.ok false: DevicePath refused because the description was too short or unclear. Ask for one more sentence about what the device is and what it is for.
 - Status "cancelled": the visitor declined the consent card and nothing was sent. Do not retry unless they ask again.
 - Status "unknown": it may or may not have run. Ask the visitor to check and do not retry.

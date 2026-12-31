@@ -10,7 +10,7 @@ class SiteActions {
   static classifyDeviceAction() {
     return {
       name: "classify_device",
-      description: "Run the deterministic NMPA precheck on one device description. Call this whenever the visitor describes a device or asks for its class, catalogue entry, dossier first steps or claim risk. The result is computed locally from the bundled 3,022-entry catalogue and also updates the visible brief on the page. Returns ok true with band, bandLabel, category {code,name,class}, confidence, source, reason, claimRisk, gaps[] and near[], or ok false with an error when the description is too short.",
+      description: "Run the deterministic NMPA precheck on one device description. Call this whenever the visitor describes a device or asks for its class, catalogue entry, dossier first steps or claim risk. The result is computed locally from the bundled 3,022-entry catalogue and also updates the visible brief on the page. Returns ok true with band, bandLabel, category {code,name,class}, confidence, source, reason, claimRisk, gaps[], near[] and safetyReview {action, withholdClass, requiredAction, reasons, question}, or ok false with an error when the description is too short.",
       effect: "read",
       inputSchema: {
         type: "object",

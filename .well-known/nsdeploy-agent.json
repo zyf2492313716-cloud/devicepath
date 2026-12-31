@@ -2,8 +2,6 @@
   "protocol": "nsdeploy-agent-mcp/v1",
   "network": "devicepath",
   "front_man": "devicepath_concierge",
-  "available": true,
-  "transport": "stdio",
-  "command": "npx -y github:zyf2492313716-cloud/devicepath",
-  "note": "Run the public stdio MCP server locally; same tools as the website bridge."
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
 }

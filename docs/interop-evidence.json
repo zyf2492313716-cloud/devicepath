@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-31T08:53:29.527Z",
+  "note": "Runtime-level evidence produced by evaluation/interop_probe.mjs; complements the recorded cross-origin run screenshots in docs/screenshots/peer-consent.png and peer-result.png.",
+  "origins": {
+    "devicepathCallee": "https://zyf2492313716-cloud.github.io",
+    "fieldDeskCrossOrigin": "https://raw.githack.com",
+    "fieldDeskSameOriginMirror": "https://zyf2492313716-cloud.github.io",
+    "crossOriginFieldDeskIsDifferentHost": true,
+    "githubPagesMirrorIsSameOrigin": true
+  },
+  "allowlist": {
+    "declared": [
+      "https://zyf2492313716-cloud.github.io"
+    ],
+    "allowed": true,
+    "rejectsEvilOrigin": true,
+    "rejectsHttpDowngrade": true,
+    "rejectsSuffixAttack": true
+  },
+  "deniedConsent": {
+    "decision": "decline",
+    "consentInfo": {
+      "peerOrigin": "https://zyf2492313716-cloud.github.io",
+      "peerName": "DevicePath",
+      "request": "Class for a home-use blood glucose meter"
+    },
+    "rememberedApprovals": 0
+  },
+  "unauthorizedOrigin": {
+    "blocked": true,
+    "error": "Policy: evil.example is not in fielddesk's allowed_peers; refusing to contact it."
+  }
+}

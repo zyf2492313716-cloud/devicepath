@@ -16,6 +16,10 @@ const rows = cases.map((c) => {
     predictedName: r.ok && r.category ? r.category.name : null,
     confidence: r.ok ? r.confidence : null, source: r.ok ? r.source : null,
     claimFlag: r.ok ? Boolean(r.claimRisk) : false,
+    safetyAction: r.ok && r.safetyReview ? r.safetyReview.action : null,
+    safetyWithhold: r.ok && r.safetyReview ? r.safetyReview.withholdClass : false,
+    safetyRequiredAction: r.ok && r.safetyReview ? r.safetyReview.requiredAction : null,
+    safetyTriggers: r.ok && r.safetyReview ? r.safetyReview.triggers : [],
     ok: r.ok
   };
 });
@@ -50,7 +54,28 @@ const summary = {
   underclassification: { n: under.length, ids: under.map((r) => r.id), rate: +(under.length / rows.filter((r) => r.expectedBand === "III").length).toFixed(3) },
   outOfScopeFalseDevice: { n: over.length, ids: over.map((r) => r.id) },
   claimRiskFlag: { casesWithClaimRisk: claimRows.length, expected: claimRows.map((r) => r.id), flagged: flagRows.map((r) => r.id), recall: claimRows.length ? +(claimRows.filter((r) => r.claimFlag).length / claimRows.length).toFixed(3) : null, note: claimRows.length ? "Evaluated on the claim-risk-positive rows in this cases file; the eight separate wording probes are reported under claimRiskProbe." : "This cases file has no claim-risk-positive rows; claim-risk flagging is evaluated separately in claimRiskProbe (eight wording probes)." },
-  failures: rows.filter((r) => r.predictedBand !== r.expectedBand || (r.expectedCode && r.predictedCode !== r.expectedCode)).map((r) => ({ id: r.id, expected: r.expectedBand + (r.expectedCode ? " " + r.expectedCode : ""), predicted: r.predictedBand + (r.predictedCode ? " " + r.predictedCode : ""), text: r.text, source: r.source, confidence: r.confidence }))
+  failures: rows.filter((r) => r.predictedBand !== r.expectedBand || (r.expectedCode && r.predictedCode !== r.expectedCode)).map((r) => ({ id: r.id, expected: r.expectedBand + (r.expectedCode ? " " + r.expectedCode : ""), predicted: r.predictedBand + (r.predictedCode ? " " + r.predictedCode : ""), text: r.text, source: r.source, confidence: r.confidence, safetyAction: r.safetyAction, safetyTriggers: r.safetyTriggers }))
+};
+const wrong = rows.filter((r) => r.predictedBand !== r.expectedBand);
+const withheld = rows.filter((r) => r.safetyWithhold);
+const proceed = rows.filter((r) => !r.safetyWithhold);
+const actions = { proceed: 0, clarify: 0, escalate: 0 };
+for (const r of rows) if (r.safetyAction in actions) actions[r.safetyAction] += 1;
+const proceedCorrect = proceed.filter((r) => r.predictedBand === r.expectedBand).length;
+const underRows = rows.filter((r) => r.expectedBand === "III" && (r.predictedBand === "II" || r.predictedBand === "I"));
+const hiProceed = proceed.filter((r) => r.confidence === "high");
+const hiProceedCorrect = hiProceed.filter((r) => r.predictedBand === r.expectedBand).length;
+summary.safetyGate = {
+  policyVersion: "safety-gate-v1",
+  note: "Post-classification gate; it does not change predictedBand. withholdClass means clarify or escalate before relying on the band. On the frozen holdout this is regression evidence after error analysis, not an untouched test.",
+  actions,
+  withheld: withheld.length,
+  abstentionRate: +(withheld.length / rows.length).toFixed(3),
+  retainedCoverage: +(proceed.length / rows.length).toFixed(3),
+  retainedBandAccuracy: proceed.length ? +(proceedCorrect / proceed.length).toFixed(3) : null,
+  errors: { total: wrong.length, withheld: wrong.filter((r) => r.safetyWithhold).length, caughtRate: wrong.length ? +(wrong.filter((r) => r.safetyWithhold).length / wrong.length).toFixed(3) : null, residualProceedIds: wrong.filter((r) => !r.safetyWithhold).map((r) => r.id) },
+  classIIIUnderclass: { n: underRows.length, withheld: underRows.filter((r) => r.safetyWithhold).length, ids: underRows.map((r) => ({ id: r.id, action: r.safetyAction, triggers: r.safetyTriggers })) },
+  highConfidenceAfterGate: { n: hiProceed.length, correct: hiProceedCorrect, precision: hiProceed.length ? +(hiProceedCorrect / hiProceed.length).toFixed(3) : null, coverage: +(hiProceed.length / rows.length).toFixed(3), withheldHighConfidence: rows.filter((r) => r.confidence === "high" && r.safetyWithhold).map((r) => r.id) }
 };
 let probe = null;
 const probePath = path.join(here, "claim_risk_probe.jsonl");
@@ -58,7 +83,7 @@ if (fs.existsSync(probePath)) {
   const pc = fs.readFileSync(probePath, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   const pr = pc.map((c) => {
     const r = classify(c.text);
-    return { id: c.id, text: c.text, expectedBand: c.expectedBand, predictedBand: r.ok ? r.band : "ERROR", expectedFlag: c.claimRisk, flagged: r.ok ? Boolean(r.claimRisk) : false };
+    return { id: c.id, text: c.text, expectedBand: c.expectedBand, predictedBand: r.ok ? r.band : "ERROR", expectedFlag: c.claimRisk, flagged: r.ok ? Boolean(r.claimRisk) : false, safetyAction: r.ok && r.safetyReview ? r.safetyReview.action : null, safetyWithhold: r.ok && r.safetyReview ? r.safetyReview.withholdClass : false };
   });
   probe = {
     n: pr.length,

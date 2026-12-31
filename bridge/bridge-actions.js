@@ -17,7 +17,7 @@ class BridgeActions {
   static classifyDeviceAction() {
     return {
       name: "classify_device",
-      description: "Run the deterministic NMPA precheck on one device description. Returns ok true with band, bandLabel, category {code,name,class}, confidence, source, reason, claimRisk, gaps[] and near[], or ok false with an error when the description is too short. This shared bridge copy is stateless except for the latest call made through this bridge.",
+      description: "Run the deterministic NMPA precheck on one device description. Returns ok true with band, bandLabel, category {code,name,class}, confidence, source, reason, claimRisk, gaps[], near[] and safetyReview {action, withholdClass, requiredAction, reasons, question}, or ok false with an error when the description is too short. This shared bridge copy is stateless except for the latest call made through this bridge.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.CALLERS,

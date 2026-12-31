@@ -47,3 +47,31 @@ test("external fixator is handled as its own family, not an implant trigger", ()
   assert.equal(result.category?.code, "04-13-02");
   assert.equal(result.source, "family");
 });
+
+test("safety gate is present on every successful result and proceeds on a clean glucose-meter description", () => {
+  const r = classify("A home-use blood glucose meter reads a finger-stick strip.");
+  assert.equal(r.safetyReview.policyVersion, "safety-gate-v1");
+  assert.equal(r.safetyReview.action, "proceed");
+  assert.equal(r.safetyReview.withholdClass, false);
+});
+
+test("safety gate withholds a low first-pass band when a high-risk trigger appears", () => {
+  const r = classify("用于髌骨骨折固定的髌骨爪。");
+  assert.equal(r.band, "I");
+  assert.equal(r.safetyReview.action, "escalate");
+  assert.equal(r.safetyReview.withholdClass, true);
+  assert.ok(r.safetyReview.triggers.includes("high_risk_signal_below_class_iii"));
+});
+
+test("safety gate clarifies a wellness item that has no disease claim", () => {
+  const r = classify("瑜伽轮，用于拉伸和平衡训练。");
+  assert.equal(r.safetyReview.action, "clarify");
+  assert.equal(r.safetyReview.withholdClass, true);
+  assert.ok(r.safetyReview.triggers.includes("possible_wellness_or_hygiene_use"));
+});
+
+test("safety gate clarifies accessories whose class depends on the parent device", () => {
+  const r = classify("与一次性末梢采血针配合使用、用于采集末梢血的采血笔。");
+  assert.equal(r.safetyReview.action, "clarify");
+  assert.ok(r.safetyReview.triggers.includes("accessory_depends_on_parent"));
+});

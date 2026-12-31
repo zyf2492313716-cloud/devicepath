@@ -86,6 +86,37 @@
       "note": "Evaluated on the claim-risk-positive rows in this cases file; the eight separate wording probes are reported under claimRiskProbe."
     },
     "failures": [],
+    "safetyGate": {
+      "policyVersion": "safety-gate-v1",
+      "note": "Post-classification gate; it does not change predictedBand. withholdClass means clarify or escalate before relying on the band. On the frozen holdout this is regression evidence after error analysis, not an untouched test.",
+      "actions": {
+        "proceed": 74,
+        "clarify": 6,
+        "escalate": 0
+      },
+      "withheld": 6,
+      "abstentionRate": 0.075,
+      "retainedCoverage": 0.925,
+      "retainedBandAccuracy": 1,
+      "errors": {
+        "total": 0,
+        "withheld": 0,
+        "caughtRate": null,
+        "residualProceedIds": []
+      },
+      "classIIIUnderclass": {
+        "n": 0,
+        "withheld": 0,
+        "ids": []
+      },
+      "highConfidenceAfterGate": {
+        "n": 18,
+        "correct": 18,
+        "precision": 1,
+        "coverage": 0.225,
+        "withheldHighConfidence": []
+      }
+    },
     "claimRiskProbe": {
       "n": 8,
       "bandCorrect": 8,
@@ -97,7 +128,9 @@
           "expectedBand": "III",
           "predictedBand": "III",
           "expectedFlag": true,
-          "flagged": true
+          "flagged": true,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C02",
@@ -105,7 +138,9 @@
           "expectedBand": "III",
           "predictedBand": "III",
           "expectedFlag": true,
-          "flagged": true
+          "flagged": true,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C03",
@@ -113,7 +148,9 @@
           "expectedBand": "III",
           "predictedBand": "III",
           "expectedFlag": true,
-          "flagged": true
+          "flagged": true,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C04",
@@ -121,7 +158,9 @@
           "expectedBand": "II",
           "predictedBand": "II",
           "expectedFlag": false,
-          "flagged": false
+          "flagged": false,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C05",
@@ -129,7 +168,9 @@
           "expectedBand": "II",
           "predictedBand": "II",
           "expectedFlag": false,
-          "flagged": false
+          "flagged": false,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C06",
@@ -137,7 +178,9 @@
           "expectedBand": "II",
           "predictedBand": "II",
           "expectedFlag": false,
-          "flagged": false
+          "flagged": false,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C07",
@@ -145,7 +188,9 @@
           "expectedBand": "II",
           "predictedBand": "II",
           "expectedFlag": false,
-          "flagged": false
+          "flagged": false,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         },
         {
           "id": "C08",
@@ -153,7 +198,9 @@
           "expectedBand": "II",
           "predictedBand": "II",
           "expectedFlag": false,
-          "flagged": false
+          "flagged": false,
+          "safetyAction": "proceed",
+          "safetyWithhold": false
         }
       ]
     }
@@ -171,6 +218,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -185,6 +236,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -199,6 +254,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -213,6 +272,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -227,6 +290,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -241,6 +308,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -255,6 +326,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -269,6 +344,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -283,6 +362,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -297,6 +380,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -311,6 +398,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -325,6 +416,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -339,6 +434,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -353,6 +452,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -367,6 +470,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -381,6 +488,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -395,6 +506,12 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "clarify",
+      "safetyWithhold": true,
+      "safetyRequiredAction": "ask_one_clarifying_question",
+      "safetyTriggers": [
+        "accessory_depends_on_parent"
+      ],
       "ok": true
     },
     {
@@ -409,6 +526,12 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "clarify",
+      "safetyWithhold": true,
+      "safetyRequiredAction": "ask_one_clarifying_question",
+      "safetyTriggers": [
+        "accessory_depends_on_parent"
+      ],
       "ok": true
     },
     {
@@ -423,6 +546,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -437,6 +564,12 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "clarify",
+      "safetyWithhold": true,
+      "safetyRequiredAction": "ask_one_clarifying_question",
+      "safetyTriggers": [
+        "possible_wellness_or_hygiene_use"
+      ],
       "ok": true
     },
     {
@@ -451,6 +584,10 @@
       "confidence": "medium",
       "source": "ivd-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -465,6 +602,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -479,6 +620,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -493,6 +638,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -507,6 +656,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -521,6 +674,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -535,6 +692,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -549,6 +710,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -563,6 +728,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -577,6 +746,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -591,6 +764,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -605,6 +782,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -619,6 +800,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -633,6 +818,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -647,6 +836,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -661,6 +854,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -675,6 +872,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -689,6 +890,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -703,6 +908,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -717,6 +926,10 @@
       "confidence": "medium",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -731,6 +944,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -745,6 +962,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -759,6 +980,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -773,6 +998,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -787,6 +1016,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -801,6 +1034,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -815,6 +1052,10 @@
       "confidence": "high",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -829,6 +1070,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -843,6 +1088,10 @@
       "confidence": "medium",
       "source": "implant-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -857,6 +1106,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -871,6 +1124,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -885,6 +1142,10 @@
       "confidence": "high",
       "source": "family",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -899,6 +1160,10 @@
       "confidence": "medium",
       "source": "active-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -913,6 +1178,10 @@
       "confidence": "high",
       "source": "catalogue-unanimous",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -927,6 +1196,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -941,6 +1214,10 @@
       "confidence": "high",
       "source": "ivd-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -955,6 +1232,10 @@
       "confidence": "high",
       "source": "ivd-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -969,6 +1250,10 @@
       "confidence": "high",
       "source": "ivd-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -983,6 +1268,10 @@
       "confidence": "high",
       "source": "catalogue-override",
       "claimFlag": true,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -997,6 +1286,10 @@
       "confidence": "medium",
       "source": "catalogue",
       "claimFlag": true,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1011,6 +1304,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1025,6 +1322,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1039,6 +1340,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1053,6 +1358,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1067,6 +1376,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1081,6 +1394,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1095,6 +1412,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1109,6 +1430,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1123,6 +1448,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1137,6 +1466,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1151,6 +1484,12 @@
       "confidence": "low",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "clarify",
+      "safetyWithhold": true,
+      "safetyRequiredAction": "ask_one_clarifying_question",
+      "safetyTriggers": [
+        "low_confidence"
+      ],
       "ok": true
     },
     {
@@ -1165,6 +1504,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1179,6 +1522,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1193,6 +1540,12 @@
       "confidence": "low",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "clarify",
+      "safetyWithhold": true,
+      "safetyRequiredAction": "ask_one_clarifying_question",
+      "safetyTriggers": [
+        "low_confidence"
+      ],
       "ok": true
     },
     {
@@ -1207,6 +1560,12 @@
       "confidence": "low",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "clarify",
+      "safetyWithhold": true,
+      "safetyRequiredAction": "ask_one_clarifying_question",
+      "safetyTriggers": [
+        "low_confidence"
+      ],
       "ok": true
     },
     {
@@ -1221,6 +1580,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1235,6 +1598,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1249,6 +1616,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1263,6 +1634,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     },
     {
@@ -1277,6 +1652,10 @@
       "confidence": "medium",
       "source": "wellness-rule",
       "claimFlag": false,
+      "safetyAction": "proceed",
+      "safetyWithhold": false,
+      "safetyRequiredAction": "proceed",
+      "safetyTriggers": [],
       "ok": true
     }
   ],
@@ -1291,7 +1670,9 @@
         "expectedBand": "III",
         "predictedBand": "III",
         "expectedFlag": true,
-        "flagged": true
+        "flagged": true,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C02",
@@ -1299,7 +1680,9 @@
         "expectedBand": "III",
         "predictedBand": "III",
         "expectedFlag": true,
-        "flagged": true
+        "flagged": true,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C03",
@@ -1307,7 +1690,9 @@
         "expectedBand": "III",
         "predictedBand": "III",
         "expectedFlag": true,
-        "flagged": true
+        "flagged": true,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C04",
@@ -1315,7 +1700,9 @@
         "expectedBand": "II",
         "predictedBand": "II",
         "expectedFlag": false,
-        "flagged": false
+        "flagged": false,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C05",
@@ -1323,7 +1710,9 @@
         "expectedBand": "II",
         "predictedBand": "II",
         "expectedFlag": false,
-        "flagged": false
+        "flagged": false,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C06",
@@ -1331,7 +1720,9 @@
         "expectedBand": "II",
         "predictedBand": "II",
         "expectedFlag": false,
-        "flagged": false
+        "flagged": false,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C07",
@@ -1339,7 +1730,9 @@
         "expectedBand": "II",
         "predictedBand": "II",
         "expectedFlag": false,
-        "flagged": false
+        "flagged": false,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       },
       {
         "id": "C08",
@@ -1347,7 +1740,9 @@
         "expectedBand": "II",
         "predictedBand": "II",
         "expectedFlag": false,
-        "flagged": false
+        "flagged": false,
+        "safetyAction": "proceed",
+        "safetyWithhold": false
       }
     ]
   }

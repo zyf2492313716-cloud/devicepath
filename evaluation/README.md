@@ -45,7 +45,7 @@ Claim-risk probes: the 8/8 flag result looks clean, but one probe (`C03`, ECG AI
 
 ## Frozen holdout (first run, 2026-12-31)
 
-`holdout_cases.jsonl` is a second 80-case set, twenty per band, written before its first run and frozen with SHA-256 `913ff38dcec4dc700953ee2fd20b4fe933d4dad17c9ff7bf4f001ad4986e2199` (`HOLDOUT_PROTOCOL.md` records the freeze time and rules). It has not been used for rule tuning. First run with `EVAL_CASES=evaluation/holdout_cases.jsonl EVAL_OUT=evaluation/holdout_results.json npm run eval`:
+`holdout_cases.jsonl` is a second 80-case set, twenty per band, written before its first run and frozen with SHA-256 `913ff38dcec4dc700953ee2fd20b4fe933d4dad17c9ff7bf4f001ad4986e2199` (`HOLDOUT_PROTOCOL.md` records the freeze time and rules). It was hashed and frozen before the first run and the raw band results below are unchanged. After the first run its errors were examined to design the safety gate, so use it as regression evidence for the gate, not as an untouched test. First run with `EVAL_CASES=evaluation/holdout_cases.jsonl EVAL_OUT=evaluation/holdout_results.json npm run eval`:
 
 | Measure | First run |
 | --- | --- |
@@ -62,6 +62,24 @@ Claim-risk probes: the 8/8 flag result looks clean, but one probe (`C03`, ECG AI
 The three undercalled Class III cases are a gene sequencer (called Class II), a patellar claw (called Class I), and a 3D-printed dental ceramic (called Class II). The five out-of-scope misses are yoga wheel, yoga brick, sports headband, water flosser and electric toothbrush. The full rows and 18 detailed mismatches are in `holdout_results.json`. This is the honest generalization number; the 80/80 development score should not be quoted as held-out accuracy.
 
 The holdout set contains no claim-risk-positive rows, so `claimRiskFlag` in `holdout_results.json` is empty by construction; that is not a missing calculation. Claim-risk flagging is evaluated only by the separate eight-probe file (`claim_risk_probe.jsonl`), reported under `claimRiskProbe`: 8/8 flags correct and 7/8 bands correct. Do not read the empty holdout flag field as a recall failure.
+
+## Safety gate (2026-12-31, after the v5 review)
+
+`classify.js` now returns `safetyReview` (`policyVersion: "safety-gate-v1"`). It does not change `band`; it adds `action` (`proceed` | `clarify` | `escalate`), `withholdClass`, `requiredAction`, `triggers`, `reasons` and `question`. The agent instructions and the page banner require the band to be treated as unresolved and block `dossier_planner` when `withholdClass` is true.
+
+How it was built: after the first holdout run, its 11 band errors and 5 wellness false-device errors were used to design general safety triggers (high-risk wording below Class III, custom dental material below Class III, accessory wording, wellness/hygiene with no disease claim, a high-risk competing candidate at low confidence, and a diagnostic software claim below Class III). That means the holdout is **no longer untouched**; it is regression evidence for the gate, and the raw classifier bands were not changed.
+
+| Measure | Development set | Holdout, gate regression |
+| --- | --- | --- |
+| Proceed / clarify / escalate | 74 / 6 / 0 | 71 / 6 / 3 |
+| Withheld / abstention rate | 6 / 80 · 7.5% | 9 / 80 · 11.3% |
+| Retained coverage | 92.5% | 88.7% |
+| Retained band accuracy | 74 / 74 · 100% | 69 / 71 · 97.2% |
+| Errors withheld / total | 0 / 0 | 9 / 11 · 81.8% |
+| Class III underclass | 0 / 0 | 3 / 3 escalated (HIII03, HIII15, HIII17) |
+| High-confidence after gate | 18 / 18 · 100% at 22.5% | 17 / 17 · 100% at 21.2% |
+
+Residual holdout errors that proceed: HI11 and HI14, both Class I called Class II (over-classification, not Class III under-classification). Both incorrect high-confidence rows (HI07, HN17) are withheld. The 24-case safety stress probe (`evaluation/safety_probe.jsonl`, `evaluation/safety_probe_results.json`) was authored after the gate; it matched the expected gate action on 24 / 24 rows (14 proceed, 8 clarify, 2 escalate) and its manual band labels matched 14 / 22. It is a stress probe, not an independent benchmark.
 
 ## What would make it stronger
 

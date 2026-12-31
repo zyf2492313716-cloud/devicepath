@@ -40,5 +40,5 @@ In the live UI, the runtime calls the visitor's consent hook before a cross-orig
 ## What is not covered
 
 - There is no hosted HTTP MCP endpoint. The public MCP server is a local stdio process (`npx -y github:zyf2492313716-cloud/devicepath`), so there is no server-side authentication, rate limiting or audit log to threat-model.
-- The Field Desk app is a first-party demonstration, not an unaffiliated third-party consumer. A hostile-origin test proves the policy check, not ecosystem adoption.
+- The Field Desk app is a first-party demonstration, not an unaffiliated third-party consumer. A hostile-origin test proves the policy check, not ecosystem adoption. Origin layout, denied-consent trace and the raw.githack.com vs same-origin GitHub Pages distinction are recorded in [`INTEROP_PROOF.md`](INTEROP_PROOF.md).
 - The catalogue and rule engine are public; none of the data is confidential. The threat model protects the visitor's browser state and provider key, not the catalogue.

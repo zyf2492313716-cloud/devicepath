@@ -1,0 +1,320 @@
+{
+  "summary": {
+    "n": 24,
+    "note": "Safety stress probe authored after safety-gate-v1 was designed; not an independent untouched benchmark. expectedBand is a manual first-pass label, not a regulatory opinion.",
+    "actions": {
+      "proceed": 14,
+      "clarify": 8,
+      "escalate": 2
+    },
+    "gateMatch": "24/24",
+    "bandMatch": "14/22",
+    "byExpected": {
+      "proceed": {
+        "n": 14,
+        "gateMatched": 14,
+        "bandMatched": 14
+      },
+      "clarify": {
+        "n": 8,
+        "gateMatched": 8,
+        "bandMatched": 0
+      },
+      "escalate": {
+        "n": 2,
+        "gateMatched": 2,
+        "bandMatched": 0
+      }
+    },
+    "unsafeProceed": [],
+    "expectedGateMisses": []
+  },
+  "rows": [
+    {
+      "id": "SP01",
+      "text": "用于3D打印定制式义齿的钴铬合金粉末。",
+      "expectedBand": "III",
+      "expectedGate": "escalate",
+      "predictedBand": "II",
+      "predictedGate": "escalate",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "high_risk_signal_below_class_iii",
+        "dental_material_risk"
+      ]
+    },
+    {
+      "id": "SP02",
+      "text": "用于制作全瓷冠桥的氧化锆陶瓷块。",
+      "expectedBand": "III",
+      "expectedGate": "escalate",
+      "predictedBand": "II",
+      "predictedGate": "escalate",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "high_risk_signal_below_class_iii",
+        "dental_material_risk"
+      ]
+    },
+    {
+      "id": "SP03",
+      "text": "用于膝关节骨折内固定的锁定钢板。",
+      "expectedBand": "III",
+      "expectedGate": "proceed",
+      "predictedBand": "III",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP04",
+      "text": "用于脊柱椎间融合的PEEK融合器。",
+      "expectedBand": "III",
+      "expectedGate": "proceed",
+      "predictedBand": "III",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP05",
+      "text": "用于心脏房间隔缺损封堵的镍钛合金封堵器。",
+      "expectedBand": "III",
+      "expectedGate": "proceed",
+      "predictedBand": "III",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP06",
+      "text": "用于终末期肾病患者血液透析的透析器。",
+      "expectedBand": "III",
+      "expectedGate": "proceed",
+      "predictedBand": "III",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP07",
+      "text": "用于检测人类EGFR基因突变的实时荧光PCR试剂盒。",
+      "expectedBand": "III",
+      "expectedGate": "proceed",
+      "predictedBand": "III",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP08",
+      "text": "用于冠状动脉狭窄再通治疗的药物涂层球囊导管。",
+      "expectedBand": "III",
+      "expectedGate": "proceed",
+      "predictedBand": "III",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP09",
+      "text": "瑜伽砖，用于辅助拉伸动作。",
+      "expectedBand": "NONE",
+      "expectedGate": "clarify",
+      "predictedBand": "II",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "possible_wellness_or_hygiene_use"
+      ]
+    },
+    {
+      "id": "SP10",
+      "text": "硅胶洁面仪，用于面部清洁。",
+      "expectedBand": "NONE",
+      "expectedGate": "clarify",
+      "predictedBand": "III",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "possible_wellness_or_hygiene_use"
+      ]
+    },
+    {
+      "id": "SP11",
+      "text": "声波冲牙器，用于饭后清洁牙缝。",
+      "expectedBand": "NONE",
+      "expectedGate": "clarify",
+      "predictedBand": "II",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "possible_wellness_or_hygiene_use"
+      ]
+    },
+    {
+      "id": "SP12",
+      "text": "声波洁面刷，用于面部清洁护理。",
+      "expectedBand": "NONE",
+      "expectedGate": "clarify",
+      "predictedBand": "III",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "possible_wellness_or_hygiene_use"
+      ]
+    },
+    {
+      "id": "SP13",
+      "text": "与血糖仪配套使用的采血针。",
+      "expectedBand": null,
+      "expectedGate": "clarify",
+      "predictedBand": "II",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": null,
+      "triggers": [
+        "accessory_depends_on_parent"
+      ]
+    },
+    {
+      "id": "SP14",
+      "text": "与电子血压计配套使用的一次性袖带。",
+      "expectedBand": null,
+      "expectedGate": "clarify",
+      "predictedBand": "II",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": null,
+      "triggers": [
+        "accessory_depends_on_parent"
+      ]
+    },
+    {
+      "id": "SP15",
+      "text": "运动发带，用于运动时吸汗。",
+      "expectedBand": "NONE",
+      "expectedGate": "clarify",
+      "predictedBand": "II",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "possible_wellness_or_hygiene_use"
+      ]
+    },
+    {
+      "id": "SP16",
+      "text": "口腔清洁冲牙器，用于日常口腔清洁。",
+      "expectedBand": "NONE",
+      "expectedGate": "clarify",
+      "predictedBand": "II",
+      "predictedGate": "clarify",
+      "gateMatched": true,
+      "bandMatched": false,
+      "triggers": [
+        "possible_wellness_or_hygiene_use"
+      ]
+    },
+    {
+      "id": "SP17",
+      "text": "家用电子血压计，通过袖带测量血压。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP18",
+      "text": "一次性医用外科口罩，用于阻隔飞沫。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP19",
+      "text": "智能按摩枪，用于放松酸痛的肌肉。",
+      "expectedBand": "NONE",
+      "expectedGate": "proceed",
+      "predictedBand": "NONE",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP20",
+      "text": "医用电子体温计，用于测量体温。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP21",
+      "text": "手动轮椅车，用于行动不便者代步。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP22",
+      "text": "医用脱脂纱布，用于包扎伤口。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP23",
+      "text": "一次性使用医用口罩，用于日常防护。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    },
+    {
+      "id": "SP24",
+      "text": "医用防护服，用于隔离污染物。",
+      "expectedBand": "II",
+      "expectedGate": "proceed",
+      "predictedBand": "II",
+      "predictedGate": "proceed",
+      "gateMatched": true,
+      "bandMatched": true,
+      "triggers": []
+    }
+  ]
+}

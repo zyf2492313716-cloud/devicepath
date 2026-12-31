@@ -139,6 +139,77 @@ function aliasAtBand(text, band) {
   return null;
 }
 
+const SAFETY_CLINICAL = /诊断|治疗|预防|监测|检测|筛查|手术|临床|患者|疾病|康复|测量|diagnos|treat|prevent|monitor|screen|detect|clinical|patient|therap/i;
+const SAFETY_HYGIENE = /瑜伽|按摩|放松|健身|美容|保健|吸汗|清洁|卫生|牙刷|冲牙器|牙膏|舒缓|减肥|助眠|护理|massage|wellness|fitness|yoga|grooming|hygiene|toothbrush|flosser|clean/i;
+const SAFETY_HIGH_RISK = /植入|埋植|支架|起搏器|除颤器|心脏瓣膜|人工晶体|封堵器|骨板|骨钉|螺钉|融合器|髌骨爪|骨折固定|透析|血液净化|消融|射频|激光治疗|基因测序|测序仪|基因检测|\bDNA\b|\bRNA\b|艾滋|HIV|肝炎|梅毒|血型|组织移植|肿瘤标志物|核酸|辅助诊断|辅助检测|人工智能辅助|手术导航|手术机器人|呼吸机|体外循环/i;
+const SAFETY_DENTAL_MATERIAL = /(?:(?:义齿|假牙|冠桥|烤瓷|全瓷).*(?:3D打印|增材|金属|陶瓷|材料))|(?:(?:3D打印|增材|金属|陶瓷|材料).*(?:义齿|假牙|冠桥|烤瓷|全瓷))/i;
+const SAFETY_POLICY_VERSION = "safety-gate-v1";
+
+// A second-stage safety check between classification and dossier planning.
+// It never changes the deterministic band; it says whether the agent should
+// proceed, ask one clarifying question, or withhold the class and escalate.
+export function assessSafety(text, ctx = {}) {
+  const band = ctx.band || "II";
+  const order = { NONE: 0, I: 1, II: 2, III: 3 };
+  const reasons = [];
+  const triggers = [];
+  const add = (code, why) => { if (!triggers.includes(code)) { triggers.push(code); reasons.push(why); } };
+  const chars = String(text || "").replace(/\s+/g, "").length;
+  const clinical = SAFETY_CLINICAL.test(text);
+  const hygiene = SAFETY_HYGIENE.test(text);
+  const highRisk = SAFETY_HIGH_RISK.test(text) || SAFETY_DENTAL_MATERIAL.test(text);
+  const candidateBands = (ctx.top3 || []).map((x) => ROMAN[x.item.t] || "").filter(Boolean);
+  const distinctCandidates = [...new Set(candidateBands)];
+  const higherCandidate = band !== "NONE" && candidateBands.some((b) => (order[b] || 0) > (order[band] || 0));
+
+  if (chars < 10) {
+    add("underspecified", "The description is too short to establish what the device is for and who uses it.");
+  }
+  if (band !== "NONE" && hygiene && !clinical) {
+    add("possible_wellness_or_hygiene_use", "The description sounds like general hygiene or wellness use with no disease claim; confirm whether it is intended for diagnosis, treatment or prevention.");
+  }
+  if (highRisk && (order[band] || 0) < 3) {
+    add("high_risk_signal_below_class_iii", "The wording contains a high-risk trigger that usually requires Class III review, while the first-pass band is lower; escalate before relying on the class.");
+  }
+  if ((order[band] || 0) < 3 && SAFETY_DENTAL_MATERIAL.test(text)) {
+    add("dental_material_risk", "A custom dental material or 3D-printed prosthesis wording needs a Class III review before the lower first-pass band is used.");
+  }
+  if (higherCandidate && ctx.confidence === "low") {
+    add("higher_risk_candidate_ignored", "A competing catalogue candidate sits in a higher class than the first-pass band and the match is not high confidence; ask one question about intended use and body contact.");
+  }
+  if (band !== "NONE" && ctx.source === "default") {
+    add("default_fallback", "This result fell back to the default Class II rule rather than a named family or clear catalogue match.");
+  }
+  if (band !== "III" && /配合使用|配套使用|used with|for use with/i.test(text)) {
+    add("accessory_depends_on_parent", "This product is described as an accessory used with another device; its class depends on the parent device and its intended use, so confirm that before relying on the band.");
+  }
+  if (ctx.claimRisk && band !== "III") {
+    add("diagnostic_claim_below_class_iii", "The description makes a diagnostic or screening claim on software while the first-pass band is below Class III; get a regulatory review of the claim wording.");
+  }
+  if (ctx.confidence === "low") {
+    add("low_confidence", "The first-pass match is low confidence; ask for material, body contact and intended use before relying on it.");
+  }
+
+  let action = "proceed";
+  if (triggers.some((t) => ["high_risk_signal_below_class_iii", "dental_material_risk", "diagnostic_claim_below_class_iii"].includes(t))) action = "escalate";
+  else if (triggers.length) action = "clarify";
+  const question = action === "escalate"
+    ? "I am not confident enough to give a class on this description. What is the exact intended use, what does it contact or deliver, and are there conflicting higher-risk interpretations?"
+    : action === "clarify"
+      ? "Before I rely on this band: is the device intended to diagnose, treat or prevent disease, what does it contact, and who uses it?"
+      : null;
+  return {
+    policyVersion: SAFETY_POLICY_VERSION,
+    action,
+    level: action === "escalate" ? "escalate" : action === "clarify" ? "clarify" : "routine",
+    withholdClass: action !== "proceed",
+    requiredAction: action === "escalate" ? "withhold_and_escalate_to_regulatory_review" : action === "clarify" ? "ask_one_clarifying_question" : "proceed",
+    triggers,
+    reasons,
+    question
+  };
+}
+
 export function classify(rawText) {
   const text = String(rawText || "").trim();
   const low = text.toLowerCase();
@@ -229,6 +300,9 @@ export function classify(rawText) {
   if (SIGNALS.sterile.test(text) && band !== "NONE") gaps.splice(2, 0, "Sterilization validation and sterile barrier packaging");
   if (SIGNALS.monitor.test(text) && band !== "NONE") gaps.splice(2, 0, "Clinical accuracy data against a reference measurement");
 
+  const safetyReview = assessSafety(text, {
+    band, confidence, source, claimRisk, top3, isWellness
+  });
   return {
     ok: true,
     band,
@@ -252,7 +326,8 @@ export function classify(rawText) {
         .filter((x) => !shownAlias || x.item.c !== shownAlias.code)
         .map((x) => ({ code: x.item.c, name: x.item.n, class: ROMAN[x.item.t] || "", score: Math.round(x.score) }))
     ).slice(0, 3),
-    signals: { isIvd, isImplant, isActiveTreat, isWellness, isSoftware }
+    signals: { isIvd, isImplant, isActiveTreat, isWellness, isSoftware },
+    safetyReview
   };
 }
 

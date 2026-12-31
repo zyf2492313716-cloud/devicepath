@@ -30,8 +30,13 @@ function renderResult(result) {
   const near = (result.near || []).map((n) =>
     `<tr><td>${esc(n.code)}</td><td>${esc(n.name)}</td><td>${n.class ? "Class " + esc(n.class) : "—"}</td></tr>`
   ).join("");
+  const safety = result.safetyReview;
+  const safetyBanner = safety && safety.withholdClass
+    ? `<div class="safety-review ${esc(safety.action)}"><b>${safety.action === "escalate" ? "Safety review · class withheld pending regulatory review" : "Safety review · confirm intended use before relying on this band"}</b><p>${esc((safety.reasons || []).join(" "))}</p>${safety.question ? `<p><b>Ask:</b> ${esc(safety.question)}</p>` : ""}</div>`
+    : "";
   el.innerHTML = `
     <div class="kicker">First-pass brief</div>
+    ${safetyBanner}
     <div class="band ${esc(band)}">${esc(result.bandLabel || band)}</div>
     ${c ? `<h4>${esc(c.name)}</h4><div class="cat-meta">Catalogue ${esc(c.code)} · Class ${esc(c.class)} · matched by ${esc(result.source)}</div>` : `<div class="cat-meta">No single catalogue entry matched at this confidence · source ${esc(result.source)}</div>`}
     <p class="reason">${esc(result.reason)}</p>

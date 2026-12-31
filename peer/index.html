@@ -41,7 +41,7 @@
     </header>
     <div class="callout">
       <strong>Open DevicePath directly:</strong> <a href="https://zyf2492313716-cloud.github.io/devicepath/">zyf2492313716-cloud.github.io/devicepath/</a><br>
-      Cross-site call: this page on a different origin asks DevicePath for its published network, runs its bridge, and sends the request only after your consent.
+      Cross-site call: the raw.githack.com copy below is on a different origin and asks DevicePath for its published network, runs its bridge, and sends the request only after your consent. The github.io devicepath-fielddesk copy shares DevicePath's host and is a same-origin mirror.
     </div>
     <div class="steps">
       <div class="step"><b>1. Describe</b>What it is, what it is for, where it touches the body, and any diagnostic claim.</div>
@@ -50,7 +50,7 @@
     </div>
     <section class="recorded" aria-labelledby="recorded-heading">
       <h2 id="recorded-heading">Recorded cross-origin run</h2>
-      <p>This run was recorded from this page while it was served on <code>raw.githack.com</code>, calling DevicePath on <code>zyf2492313716-cloud.github.io</code>, with a real model and no pre-filled answer. The page now lives in its own repository at <code>zyf2492313716-cloud.github.io/devicepath-fielddesk</code>; it is still a different origin from DevicePath, so the same consent card appears. The live assistant below needs your own provider key; the transcript shows what a run returns.</p>
+      <p>This run was recorded from this page while it was served on <code>raw.githack.com</code>, calling DevicePath on <code>zyf2492313716-cloud.github.io</code>, with a real model and no pre-filled answer. The truly cross-origin copy is still <a href="https://raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html">raw.githack.com/zyf2492313716-cloud/devicepath/fielddesk/peer/index.html</a>; its host is <code>raw.githack.com</code>, so the runtime shows the consent card. The separate GitHub Pages repo at <code>zyf2492313716-cloud.github.io/devicepath-fielddesk</code> shares the DevicePath hostname, so it is a same-origin mirror and does not exercise the consent card. The live assistant below needs your own provider key; the transcript shows what a run returns.</p>
       <div class="recorded-grid">
         <figure><img src="recorded/peer-consent.png" alt="Consent card naming DevicePath and the exact request before the call"><figcaption>Consent card before the call. Nothing is sent to DevicePath until Allow.</figcaption></figure>
         <figure><img src="recorded/peer-result.png" alt="Field Desk answer with Class II, catalogue code 22-02-02 and dossier items"><figcaption>Answer from DevicePath's bridge: Class II, catalogue 22-02-02, medium confidence, claim risk none flagged.</figcaption></figure>
