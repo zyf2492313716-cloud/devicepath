@@ -28,3 +28,22 @@ test("rejects descriptions that are too short", () => {
   assert.equal(result.ok, false);
   assert.match(result.error, /description|describe/i);
 });
+
+test("a multi-device description follows the highest band and names a device in that band", () => {
+  const result = classify("家用血糖仪和植入式心脏起搏器");
+  assert.equal(result.band, "III");
+  assert.equal(result.category?.code, "12-01-01");
+  assert.equal(result.category?.class, "III");
+});
+
+test("generic and endoscopic ligators map to separate catalogue entries", () => {
+  assert.equal(classify("内窥镜用套扎器，用于内镜下套扎息肉。").category?.code, "02-15-23");
+  assert.equal(classify("套扎器，用于组织套扎。").category?.code, "02-15-01");
+});
+
+test("external fixator is handled as its own family, not an implant trigger", () => {
+  const result = classify("外固定支架，用于骨折外固定。");
+  assert.equal(result.band, "III");
+  assert.equal(result.category?.code, "04-13-02");
+  assert.equal(result.source, "family");
+});

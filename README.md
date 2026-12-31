@@ -31,6 +31,7 @@ On the cross-origin copy the runtime shows a consent card naming `zyf2492313716-
 
 - **Deterministic precheck.** A rule engine classifies a device description against a 3,022-entry snapshot of the NMPA Medical Device Classification Catalogue. No model is needed for the result.
 - **Explainable brief.** Each result carries the band, the matched catalogue entry and code, a confidence level, the reason, the first dossier items, claim-wording risk, and nearby catalogue entries.
+- **Consistent multi-device handling.** When one sentence names a low-risk and a high-risk device together, both the band and the displayed category follow the highest-risk trigger. For example, a blood glucose meter plus an implantable pacemaker returns Class III with the pacemaker entry, not a Class II category beside a Class III band.
 - **Shareable state.** The current query lives in `?q=`; the brief can be copied as a link.
 - **Two-agent bench.** A Neuro SAN network in the browser: a front concierge calls `classify_device`, then hands the result to a dossier planner that reads the brief left on the page. The visitor supplies their own model provider and key.
 - **Callable by other agent sites.** The published network and its bridge share the read-only `classify_device` and `get_precheck_state` actions with any origin (the classifier reads only public catalogue data and the caller's own text).

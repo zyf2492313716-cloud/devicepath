@@ -101,7 +101,9 @@ const ALIASES = [
   { re: /体温|额温|耳温|thermometer|temperature/i, code: "07-03-04", name: "体温测量设备", cls: "II" },
   // Endoscope accessories are their own entries; keep them ahead of the parent endoscope.
   { re: /内窥镜用活检袋|活检袋|biopsy bag/i, code: "06-16-06", name: "内窥镜用活检袋", cls: "II" },
-  { re: /内窥镜用套扎器|套扎器|ligator/i, code: "02-15-23", name: "内窥镜用套扎器", cls: "II" },
+  { re: /内窥镜用套扎器|ligator/i, code: "02-15-23", name: "内窥镜用套扎器", cls: "II" },
+  { re: /套扎器/, code: "02-15-01", name: "套扎器", cls: "II" },
+  { re: /外固定支架|外固定架|external fixator/i, code: "04-13-02", name: "外固定支架", cls: "III" },
   { re: /内窥镜|内镜|胃镜|肠镜|endoscope|gastroscope|colonoscope/i, not: /胶囊|超声|眼科|妇科|capsule/i, code: "06-14-03", name: "电子内窥镜", cls: "II" },
   { re: /注射针|注射器|输液针|穿刺针|syringe|needle/i, code: "14-01-06", name: "注射针", cls: "III" },
   { re: /隐形眼镜|角膜接触镜|contact lens/i, code: "", name: "角膜接触镜", cls: "III" },
@@ -127,6 +129,16 @@ function aliasFor(text) {
   return null;
 }
 
+// When a description names more than one device, the band must follow the
+// highest-risk trigger. Find a named family at that band so the displayed
+// category cannot contradict the band.
+function aliasAtBand(text, band) {
+  for (const a of ALIASES) {
+    if (a.cls === band && a.code && a.re.test(text) && !(a.not && a.not.test(text))) return a;
+  }
+  return null;
+}
+
 export function classify(rawText) {
   const text = String(rawText || "").trim();
   const low = text.toLowerCase();
@@ -137,12 +149,12 @@ export function classify(rawText) {
   const top = rank(text);
   const best = top[0];
   const alias = aliasFor(text);
-  const bestBand = alias ? alias.cls : best ? ROMAN[best.item.t] || "II" : null;
+  const bestBand = best ? ROMAN[best.item.t] || "II" : null;
   const top3 = top.slice(0, 3);
   const unanimous = top3.length === 3 && top3.every((x) => (ROMAN[x.item.t] || "") === (ROMAN[top3[0].item.t] || ""));
 
   const isIvd = SIGNALS.ivd.test(text) || (best && best.item.s === "ivd");
-  const isImplant = SIGNALS.implant.test(text);
+  const isImplant = SIGNALS.implant.test(text) && !/外固定支架|外固定架|external fixator/i.test(text);
   const isActiveTreat = SIGNALS.activeTreat.test(text) && /治疗|手术|切割|凝血|消融/.test(text);
   // "Not intended for disease diagnosis" is a scope disclaimer, not a disease claim.
   const scopeDisclaimed = /不用于(?:疾病)?(?:诊断|治疗)|非诊断|不作诊断|不是医疗器械|not (?:for|intended for) (?:medical )?diagnosis|not a medical device/i.test(text);
@@ -197,8 +209,21 @@ export function classify(rawText) {
   const claimRisk = isSoftware && /诊断|辅助诊断|筛查|识别|深度学习|人工智能|\bAI\b|algorithm|diagnos|screen/i.test(text)
     ? "The description claims diagnosis or screening. Wording that says diagnose rather than flag or measure usually pulls a higher class and a dedicated software review, so get a written classification opinion before tooling."
     : "";
-  const confidentAlias = !!(alias && alias.exact && alias.exact.test(text));
-  const confidence = alias ? (confidentAlias ? "high" : "medium") : unanimous && best && best.score >= 10 ? "high" : best && best.score >= 6 ? "medium" : "low";
+  // Keep the displayed category consistent with the final band when the text
+  // names more than one device or when a rule overrides the first family match.
+  let shownAlias = alias;
+  if (alias && alias.cls !== band) {
+    shownAlias = band === "NONE" ? null : aliasAtBand(text, band);
+  }
+  const bestSameBand = best && best.score >= 6 && (ROMAN[best.item.t] || "") === band ? best.item : null;
+  let category = null;
+  if (band !== "NONE") {
+    if (shownAlias) category = { code: shownAlias.code || "—", name: shownAlias.name, class: shownAlias.cls };
+    else if (alias) category = bestSameBand ? { code: bestSameBand.c, name: bestSameBand.n, class: band } : null;
+    else if (best) category = { code: best.item.c, name: best.item.n, class: ROMAN[best.item.t] || "" };
+  }
+  const confidentAlias = !!(shownAlias && shownAlias.exact && shownAlias.exact.test(text));
+  const confidence = shownAlias ? (confidentAlias ? "high" : "medium") : unanimous && best && best.score >= 10 ? "high" : best && best.score >= 6 ? "medium" : "low";
   const gaps = [...(GAP_LIBRARY[band] || GAP_LIBRARY.II)];
   if (isSoftware && band !== "NONE") gaps.splice(2, 0, "Software research: algorithm description, validation and cybersecurity");
   if (SIGNALS.sterile.test(text) && band !== "NONE") gaps.splice(2, 0, "Sterilization validation and sterile barrier packaging");
@@ -213,18 +238,18 @@ export function classify(rawText) {
       III: "Class III · registration",
       NONE: "Outside device scope on this description"
     }[band],
-    category: band === "NONE" ? null : alias ? { code: alias.code || "—", name: alias.name, class: alias.cls } : best ? { code: best.item.c, name: best.item.n, class: ROMAN[best.item.t] || "" } : null,
+    category,
     confidence,
     source,
     reason,
     claimRisk,
     gaps: gaps.slice(0, 4),
-    near: (alias
-      ? [{ code: alias.code || "—", name: alias.name, class: alias.cls, score: "rule" }]
+    near: (shownAlias
+      ? [{ code: shownAlias.code || "—", name: shownAlias.name, class: shownAlias.cls, score: "rule" }]
       : []
     ).concat(
       top3
-        .filter((x) => !alias || x.item.c !== alias.code)
+        .filter((x) => !shownAlias || x.item.c !== shownAlias.code)
         .map((x) => ({ code: x.item.c, name: x.item.n, class: ROMAN[x.item.t] || "", score: Math.round(x.score) }))
     ).slice(0, 3),
     signals: { isIvd, isImplant, isActiveTreat, isWellness, isSoftware }
