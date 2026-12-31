@@ -60,6 +60,12 @@ The holdout was written before its first run on 2026-12-31, hashed (`evaluation/
 
 Every successful result carries `safetyReview` (`policyVersion: "safety-gate-v1"`): `action` is `proceed`, `clarify` or `escalate`, with `withholdClass`, `requiredAction`, `triggers`, `reasons` and one `question`. It never changes the deterministic band. It withholds the class when a high-risk trigger sits below Class III, a 3D-printed dental material is called lower than Class III, an accessory depends on its parent device, a wellness or hygiene item has no disease claim, candidates conflict at low confidence, or a diagnostic software claim is called below Class III. The page shows the banner; the agent instructions forbid stating the band as established or calling `dossier_planner` while `withholdClass` is true.
 
+![Safety gate: a patellar claw returns Class I but withholds the band and escalates for regulatory review](docs/screenshots/safety-escalate.png)
+
+![Safety gate: a yoga wheel returns Class II but withholds the band and asks one clarifying question about intended use](docs/screenshots/safety-clarify.png)
+
+Both captures above are live results from the published page with the real classifier: the patellar claw is a holdout Class III underclassification that the gate catches, and the yoga wheel is a holdout out-of-scope item that the gate catches. The gate does not rewrite the band; it withholds it and states the next action.
+
 | Safety gate result | Development set | Holdout (regression after error analysis) |
 | --- | --- | --- |
 | Proceed / clarify / escalate | 74 / 6 / 0 | 71 / 6 / 3 |
